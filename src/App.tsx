@@ -7,6 +7,7 @@ import { Hero } from './sections/Hero'
 import { Name } from './sections/Name'
 import { Positioning } from './sections/Positioning'
 import { Process } from './sections/Process'
+import { Products } from './sections/Products'
 import { Services } from './sections/Services'
 
 export default function App() {
@@ -18,6 +19,7 @@ export default function App() {
         <Brand />
         <Positioning />
         <Services />
+        <Products />
         <Process />
         <Name />
         <Contact />

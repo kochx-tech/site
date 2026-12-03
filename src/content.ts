@@ -1,5 +1,16 @@
 export type Lang = 'pt' | 'en'
 
+export interface Product {
+  n: string
+  name: string
+  kind: string
+  d: string
+  status: string
+  live: boolean
+  href?: string
+  steps?: string[]
+}
+
 const pt = {
   meta: {
     title: 'KochX Technologies — Software sob medida',
@@ -8,6 +19,7 @@ const pt = {
   nav: [
     { id: 'marca', label: 'A marca' },
     { id: 'servicos', label: 'O que fazemos' },
+    { id: 'produtos', label: 'Produtos' },
     { id: 'processo', label: 'Como trabalhamos' },
     { id: 'contato', label: 'Contato' },
   ],
@@ -51,8 +63,29 @@ const pt = {
       { n: '03', glyph: '{ }', t: 'APIs e integrações', k: 'BACKEND E DADOS', d: 'APIs, integrações e backend documentados e testados, prontos para evoluir.' },
     ],
   },
+  products: {
+    label: '04 — PRODUTOS / PRODUCTS',
+    title: ['Produtos', 'próprios.'],
+    sub: 'Projetos da KochX, fora do trabalho para clientes. Alguns já abertos, outros ainda em construção.',
+    open: 'Ver no GitHub',
+    soon: 'Mais detalhes em breve.',
+    items: [
+      {
+        n: '01',
+        name: 'DevFlow',
+        kind: 'FERRAMENTA PARA DEVS · CÓDIGO ABERTO',
+        d: 'Fluxos de desenvolvimento com agentes de IA para o Claude Code. Cinco etapas, três fluxos: feature, correção de bug e tarefas sem escopo claro. O modelo mais barato que dá conta de cada etapa.',
+        status: 'NO AR · V1.0',
+        live: true,
+        href: 'https://github.com/kochx-tech/devflow',
+        steps: ['Planejar', 'Construir', 'Testar', 'Revisar', 'Explicar'],
+      },
+      { n: '02', name: 'Growly', kind: 'APP E BACKEND', d: '', status: 'EM CONSTRUÇÃO', live: false },
+      { n: '03', name: 'Kovy', kind: 'WEB', d: '', status: 'EM CONSTRUÇÃO', live: false },
+    ] as Product[],
+  },
   process: {
-    label: '04 — COMO TRABALHAMOS / HOW WE WORK',
+    label: '05 — COMO TRABALHAMOS / HOW WE WORK',
     title: ['Poucos projetos', 'por vez.'],
     steps: [
       { t: 'Escopo e prazo por escrito, antes de começar.', d: 'Você sabe o que será entregue e quando, antes da primeira linha de código.' },
@@ -68,7 +101,7 @@ const pt = {
     ],
   },
   name: {
-    label: '05 — O NOME / THE NAME',
+    label: '06 — O NOME / THE NAME',
     lines: [
       { a: 'Koch', b: ', sobrenome alemão.' },
       { a: 'X', b: ', o Chi de ' },
@@ -78,7 +111,7 @@ const pt = {
     hint: 'ARRASTE O MOUSE · > + < = X',
   },
   contact: {
-    label: '06 — CONTATO / CONTACT',
+    label: '07 — CONTATO / CONTACT',
     title: ['Tem um projeto?', 'Vamos conversar.'],
     email: 'contato@kochx.com.br',
     copy: 'COPIAR',
@@ -100,6 +133,7 @@ const en: typeof pt = {
   nav: [
     { id: 'marca', label: 'The brand' },
     { id: 'servicos', label: 'What we do' },
+    { id: 'produtos', label: 'Products' },
     { id: 'processo', label: 'How we work' },
     { id: 'contato', label: 'Contact' },
   ],
@@ -143,8 +177,29 @@ const en: typeof pt = {
       { n: '03', glyph: '{ }', t: 'APIs and integrations', k: 'BACKEND AND DATA', d: 'Documented, tested APIs, integrations and backend, ready to evolve.' },
     ],
   },
+  products: {
+    label: '04 — PRODUCTS / PRODUTOS',
+    title: ['Our own', 'products.'],
+    sub: 'KochX projects, outside client work. Some already open, others still under construction.',
+    open: 'View on GitHub',
+    soon: 'More details soon.',
+    items: [
+      {
+        n: '01',
+        name: 'DevFlow',
+        kind: 'DEVELOPER TOOL · OPEN SOURCE',
+        d: 'Development workflows with AI agents for Claude Code. Five stages, three flows: feature, bug fix and tasks with no clear scope. The cheapest model that gets each stage done.',
+        status: 'LIVE · V1.0',
+        live: true,
+        href: 'https://github.com/kochx-tech/devflow',
+        steps: ['Plan', 'Build', 'Test', 'Review', 'Explain'],
+      },
+      { n: '02', name: 'Growly', kind: 'APP AND BACKEND', d: '', status: 'UNDER CONSTRUCTION', live: false },
+      { n: '03', name: 'Kovy', kind: 'WEB', d: '', status: 'UNDER CONSTRUCTION', live: false },
+    ] as Product[],
+  },
   process: {
-    label: '04 — HOW WE WORK / COMO TRABALHAMOS',
+    label: '05 — HOW WE WORK / COMO TRABALHAMOS',
     title: ['Few projects', 'at a time.'],
     steps: [
       { t: 'Scope and deadline in writing, before we start.', d: 'You know what will be delivered and when, before the first line of code.' },
@@ -160,7 +215,7 @@ const en: typeof pt = {
     ],
   },
   name: {
-    label: '05 — THE NAME / O NOME',
+    label: '06 — THE NAME / O NOME',
     lines: [
       { a: 'Koch', b: ', a German surname.' },
       { a: 'X', b: ', the Chi of ' },
@@ -170,7 +225,7 @@ const en: typeof pt = {
     hint: 'MOVE THE MOUSE · > + < = X',
   },
   contact: {
-    label: '06 — CONTACT / CONTATO',
+    label: '07 — CONTACT / CONTATO',
     title: ['Have a project?', 'Let’s talk.'],
     email: 'contato@kochx.com.br',
     copy: 'COPY',
