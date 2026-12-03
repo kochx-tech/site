@@ -23,7 +23,7 @@ export function Products() {
 
         <div className="product-list">
           {p.items.map((it, i) => (
-            <Reveal key={it.name} as="article" className={`product ${it.live ? 'live' : 'wip'}`} delay={0.08 + i * 0.1}>
+            <Reveal key={it.name} as="article" className={`product ${it.state}`} delay={0.08 + i * 0.1}>
               <span className="product-n label">{it.n}</span>
 
               <div className="product-main">
@@ -33,6 +33,13 @@ export function Products() {
 
               <div className="product-body">
                 <p className="product-d">{it.d || p.soon}</p>
+                {it.points && (
+                  <ul className="product-points">
+                    {it.points.map((pt) => (
+                      <li key={pt}>{pt}</li>
+                    ))}
+                  </ul>
+                )}
                 {it.steps && (
                   <ol className="flow-steps" aria-hidden="true">
                     {it.steps.map((s, k) => (
@@ -46,10 +53,10 @@ export function Products() {
               </div>
 
               <div className="product-side">
-                <span className={`status ${it.live ? 'on' : ''}`}>
+                <span className={`status ${it.state}`}>
                   <i aria-hidden="true" />
                   {it.status}
-                  {!it.live && <b aria-hidden="true">_</b>}
+                  {(it.state === 'demo' || it.state === 'idea') && <b aria-hidden="true">_</b>}
                 </span>
                 {it.href && (
                   <a className="product-link" href={it.href} target="_blank" rel="noopener noreferrer">

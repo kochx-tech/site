@@ -1088,8 +1088,31 @@ button {
   color: var(--light);
   max-width: 34em;
 }
-.product.wip .product-d {
-  color: var(--mid);
+.product-points {
+  list-style: none;
+  margin-top: 22px;
+  display: grid;
+  gap: 12px;
+  max-width: 40em;
+}
+.product-points li {
+  position: relative;
+  padding-left: 24px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--light);
+}
+.product-points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 8px;
+  height: 8px;
+  background: var(--mid);
+}
+.product.live .product-points li::before {
+  background: var(--white);
 }
 .flow-steps {
   list-style: none;
@@ -1136,11 +1159,21 @@ button {
   background: var(--graphite);
   display: inline-block;
 }
-.status.on {
+.status.live {
   color: var(--white);
 }
-.status.on i {
+.status.live i {
   background: var(--white);
+}
+.status.demo i {
+  background: var(--light);
+}
+.status.demo {
+  color: var(--light);
+}
+.status.paused i {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--mid);
 }
 .status b {
   font-weight: 500;

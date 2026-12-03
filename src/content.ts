@@ -1,12 +1,15 @@
 export type Lang = 'pt' | 'en'
 
+export type ProductState = 'live' | 'demo' | 'paused' | 'idea'
+
 export interface Product {
   n: string
   name: string
   kind: string
   d: string
+  points?: string[]
   status: string
-  live: boolean
+  state: ProductState
   href?: string
   steps?: string[]
 }
@@ -66,7 +69,7 @@ const pt = {
   products: {
     label: '04 — PRODUTOS / PRODUCTS',
     title: ['Produtos', 'próprios.'],
-    sub: 'Projetos da KochX, fora do trabalho para clientes. Alguns já abertos, outros ainda em construção.',
+    sub: 'Projetos da KochX, fora do trabalho para clientes. Um já no ar, os outros em demonstração, pausados ou ainda no papel.',
     open: 'Ver no GitHub',
     soon: 'Mais detalhes em breve.',
     items: [
@@ -76,12 +79,52 @@ const pt = {
         kind: 'FERRAMENTA PARA DEVS · CÓDIGO ABERTO',
         d: 'Fluxos de desenvolvimento com agentes de IA para o Claude Code. Cinco etapas, três fluxos: feature, correção de bug e tarefas sem escopo claro. O modelo mais barato que dá conta de cada etapa.',
         status: 'NO AR · V1.0',
-        live: true,
+        state: 'live',
         href: 'https://github.com/kochx-tech/devflow',
         steps: ['Planejar', 'Construir', 'Testar', 'Revisar', 'Explicar'],
       },
-      { n: '02', name: 'Growly', kind: 'APP E BACKEND', d: '', status: 'EM CONSTRUÇÃO', live: false },
-      { n: '03', name: 'Kovy', kind: 'WEB', d: '', status: 'EM CONSTRUÇÃO', live: false },
+      {
+        n: '02',
+        name: 'Kovy',
+        kind: 'DELIVERY PARA O COMÉRCIO LOCAL',
+        d: 'Delivery para mercados, padarias, sorveterias e outros comércios, com controle de estoque dentro do app e custo previsível para o estabelecimento.',
+        points: [
+          'Estoque integrado: o app inativa um produto ou lanche quando falta ingrediente.',
+          'Entrega do seu jeito: entregadores gerais ou frota própria, com assalariados ou freelancers.',
+          'Sem comissão por venda ou entrega. Taxa de ativação por funcionalidade e mensalidade, com o plano montado pela loja.',
+          'Rastreio do entregador em tempo real no mapa, para o cliente não ficar sem saber onde está o pedido.',
+          'Atendimento por IA no WhatsApp: gera pedidos e responde dúvidas.',
+        ],
+        status: 'EM DEMONSTRAÇÃO',
+        state: 'demo',
+      },
+      {
+        n: '03',
+        name: 'Growly',
+        kind: 'FINANÇAS PESSOAIS',
+        d: 'Centraliza ganhos e gastos de uma pessoa em um só lugar, para entender o orçamento e planejar as próximas compras.',
+        points: [
+          'Sugestões de investimento com IA.',
+          'Gráfico de quando as contas dão alívio.',
+          'Simulação de uma nova conta ou compra, para ver como fica o orçamento.',
+          'Meta: importar ganhos e gastos direto dos bancos via Open Finance, sem cadastro manual.',
+        ],
+        status: 'PAUSADO · AGUARDA OPEN FINANCE',
+        state: 'paused',
+      },
+      {
+        n: '04',
+        name: 'Mahlzy',
+        kind: 'NUTRIÇÃO',
+        d: 'App para registrar e acompanhar a dieta com o mínimo de esforço.',
+        points: [
+          'Tire uma foto da refeição e o app reconhece o que está no prato.',
+          'Perguntas sobre o modo de preparo, para o registro ficar certo.',
+          'Dicas de ajuste na dieta para melhorar os resultados.',
+        ],
+        status: 'EM PLANEJAMENTO',
+        state: 'idea',
+      },
     ] as Product[],
   },
   process: {
@@ -180,7 +223,7 @@ const en: typeof pt = {
   products: {
     label: '04 — PRODUCTS / PRODUTOS',
     title: ['Our own', 'products.'],
-    sub: 'KochX projects, outside client work. Some already open, others still under construction.',
+    sub: 'KochX projects, outside client work. One live, the others in demo, paused or still on paper.',
     open: 'View on GitHub',
     soon: 'More details soon.',
     items: [
@@ -190,12 +233,52 @@ const en: typeof pt = {
         kind: 'DEVELOPER TOOL · OPEN SOURCE',
         d: 'Development workflows with AI agents for Claude Code. Five stages, three flows: feature, bug fix and tasks with no clear scope. The cheapest model that gets each stage done.',
         status: 'LIVE · V1.0',
-        live: true,
+        state: 'live',
         href: 'https://github.com/kochx-tech/devflow',
         steps: ['Plan', 'Build', 'Test', 'Review', 'Explain'],
       },
-      { n: '02', name: 'Growly', kind: 'APP AND BACKEND', d: '', status: 'UNDER CONSTRUCTION', live: false },
-      { n: '03', name: 'Kovy', kind: 'WEB', d: '', status: 'UNDER CONSTRUCTION', live: false },
+      {
+        n: '02',
+        name: 'Kovy',
+        kind: 'DELIVERY FOR LOCAL BUSINESSES',
+        d: 'Delivery for supermarkets, bakeries, ice cream shops and other local businesses, with stock control built into the app and predictable costs for the store.',
+        points: [
+          'Integrated stock: the app deactivates a product or dish when an ingredient runs out.',
+          'Delivery your way: general couriers or your own fleet, salaried or freelance.',
+          'No commission on sales or deliveries. An activation fee per feature plus a monthly fee, with the plan built by the store.',
+          'Live courier tracking on a map, so customers are never left wondering where the order is.',
+          'AI support on WhatsApp: creates orders and answers questions.',
+        ],
+        status: 'IN DEMO',
+        state: 'demo',
+      },
+      {
+        n: '03',
+        name: 'Growly',
+        kind: 'PERSONAL FINANCE',
+        d: 'Brings a person’s income and expenses into one place, to understand the budget and plan the next purchases.',
+        points: [
+          'AI investment suggestions.',
+          'A chart of when the bills ease up.',
+          'Simulation of a new bill or purchase, to see how the budget would look.',
+          'Goal: import income and expenses straight from banks through Open Finance, with no manual entry.',
+        ],
+        status: 'PAUSED · WAITING ON OPEN FINANCE',
+        state: 'paused',
+      },
+      {
+        n: '04',
+        name: 'Mahlzy',
+        kind: 'NUTRITION',
+        d: 'An app to log and follow a diet with as little effort as possible.',
+        points: [
+          'Take a photo of the meal and the app recognizes what is on the plate.',
+          'Questions about how it was prepared, so the log is accurate.',
+          'Diet adjustment tips to improve results.',
+        ],
+        status: 'PLANNING',
+        state: 'idea',
+      },
     ] as Product[],
   },
   process: {
