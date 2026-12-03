@@ -97,6 +97,9 @@ button {
   line-height: 0.95;
   letter-spacing: -0.045em;
 }
+.hero .display {
+  font-size: clamp(46px, 7.4vw, 108px);
+}
 .display-md {
   font-size: clamp(40px, 7vw, 96px);
 }
