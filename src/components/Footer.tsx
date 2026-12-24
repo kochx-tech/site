@@ -19,6 +19,14 @@ export function Footer() {
         </a>
       </div>
       <div className="container">
+        <dl className="footer-company label">
+          {t.footer.company.map((c) => (
+            <div key={c.k}>
+              <dt>{c.k}</dt>
+              <dd>{c.v}</dd>
+            </div>
+          ))}
+        </dl>
         <div className="footer-bottom label">
           <span>{t.footer.rights}</span>
           <span>kochx.com.br · contato@kochx.com.br</span>

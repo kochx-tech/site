@@ -165,6 +165,13 @@ const pt = {
   footer: {
     rights: '© 2026 KochX Technologies. Todos os direitos reservados.',
     top: 'VOLTAR AO TOPO',
+    company: [
+      { k: 'RAZÃO SOCIAL', v: 'KochX Technologies LTDA' },
+      { k: 'CNPJ', v: '63.918.303/0001-08' },
+      { k: 'ABERTURA', v: '03/12/2025' },
+      { k: 'ENDEREÇO', v: 'Rua Tancredo Neves, 1326 · Rio Branco · Rolante/RS · CEP 95690-000' },
+      { k: 'ATIVIDADE', v: '62.02-3-00 · Desenvolvimento e licenciamento de programas de computador customizáveis' },
+    ],
   },
 }
 
@@ -319,6 +326,13 @@ const en: typeof pt = {
   footer: {
     rights: '© 2026 KochX Technologies. All rights reserved.',
     top: 'BACK TO TOP',
+    company: [
+      { k: 'LEGAL NAME', v: 'KochX Technologies LTDA' },
+      { k: 'CNPJ', v: '63.918.303/0001-08' },
+      { k: 'FOUNDED', v: '12/03/2025' },
+      { k: 'ADDRESS', v: 'Rua Tancredo Neves, 1326 · Rio Branco · Rolante/RS · Brazil · ZIP 95690-000' },
+      { k: 'ACTIVITY', v: '62.02-3-00 · Custom software development and licensing' },
+    ],
   },
 }
 
