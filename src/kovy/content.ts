@@ -2,7 +2,7 @@ import type { Lang } from '../content'
 
 /* Textos da página /kovy. Fonte: "Kovy — Apresentação para comerciantes de Rolante-RS" e o protótipo kovy-web.
    Sem valores: os preços da demonstração ainda serão definidos com os primeiros parceiros.
-   "Sem comissão" vale para as vendas. Na frota aberta há retenção de parte da taxa de entrega. */
+   O Kovy ganha só com a ativação e a mensalidade: nada sobre vendas e nada sobre entregas, inclusive na frota aberta. */
 
 export interface Module {
   id: string
@@ -15,7 +15,7 @@ export interface Module {
 
 const pt = {
   meta: {
-    title: 'Kovy — Delivery sem comissão sobre as vendas',
+    title: 'Kovy — Delivery sem comissão por venda ou entrega',
     description: 'O delivery que cabe no bolso do comércio de Rolante. Estoque integrado, entrega do seu jeito, rastreio e WhatsApp com IA. Um projeto KochX, em validação.',
   },
   back: 'KochX',
@@ -23,7 +23,7 @@ const pt = {
   status: 'Em validação com o comércio',
   hero: {
     title: 'O delivery que cabe no bolso do comércio de Rolante',
-    sub: 'Estoque que se cuida sozinho, entrega do seu jeito, rastreio em tempo real e atendimento pelo WhatsApp. Sem comissão sobre as suas vendas.',
+    sub: 'Estoque que se cuida sozinho, entrega do seu jeito, rastreio em tempo real e atendimento pelo WhatsApp. Sem comissão por venda ou entrega.',
     cta: 'Quero conversar',
     more: 'Montar meu plano',
     map: 'Mapa das ruas de Rolante com uma entrega saindo da padaria até o bairro Morada do Sol',
@@ -45,13 +45,14 @@ const pt = {
   },
   plan: {
     title: 'Monte o seu plano',
-    sub: 'Ative só o que a sua loja usa. Cada funcionalidade tem uma taxa única de ativação e entra na mensalidade.',
+    sub: 'Ative só o que a sua loja usa. O Kovy ganha só com a ativação e a mensalidade de cada funcionalidade. Nada sobre vendas, nada sobre entregas.',
     included: 'Em todo plano',
     needs: 'Precisa de',
     box: 'O plano da sua loja',
     count: ['funcionalidade', 'funcionalidades'],
     rows: [
       ['Comissão sobre as vendas', 'Zero'],
+      ['Taxa sobre as entregas', 'Zero'],
       ['Ativação', 'Taxa única'],
       ['Mensalidade', 'Fixa'],
     ],
@@ -103,7 +104,7 @@ const pt = {
     title: 'Sua equipe, a cidade inteira, ou os dois',
     list: [
       { t: 'Frota própria', d: 'Seus entregadores, assalariados ou freelancers. Você define o repasse e acompanha cada corrida.' },
-      { t: 'Frota aberta', d: 'Entregadores da cidade aceitam corridas pelo app. A plataforma retém uma parcela só da taxa de entrega dessas corridas.' },
+      { t: 'Frota aberta', d: 'Entregadores da cidade aceitam corridas pelo app. O Kovy não retém nada da taxa de entrega.' },
       { t: 'Os dois juntos', d: 'A equipe própria no dia a dia e a frota aberta nos horários de pico, sem trocar de sistema.' },
     ],
     codeT: 'Código de recebimento',
@@ -146,7 +147,7 @@ const pt = {
 
 const en: typeof pt = {
   meta: {
-    title: 'Kovy — Delivery with no commission on sales',
+    title: 'Kovy — Delivery with no commission on sales or deliveries',
     description: 'Delivery that fits the budget of local businesses in Rolante, Brazil. Integrated stock, flexible delivery, tracking and AI on WhatsApp. A KochX project, in validation.',
   },
   back: 'KochX',
@@ -154,7 +155,7 @@ const en: typeof pt = {
   status: 'In validation with local stores',
   hero: {
     title: 'Delivery that fits the budget of local stores in Rolante',
-    sub: 'Stock that looks after itself, delivery your way, live tracking and service over WhatsApp. No commission on your sales.',
+    sub: 'Stock that looks after itself, delivery your way, live tracking and service over WhatsApp. No commission on sales or deliveries.',
     cta: 'Let’s talk',
     more: 'Build my plan',
     map: 'Map of the streets of Rolante with a delivery going from the bakery to the Morada do Sol district',
@@ -176,13 +177,14 @@ const en: typeof pt = {
   },
   plan: {
     title: 'Build your plan',
-    sub: 'Turn on only what your store uses. Each feature has a one-time activation fee and joins the monthly fee.',
+    sub: 'Turn on only what your store uses. Kovy earns only from each feature’s activation and monthly fee. Nothing on sales, nothing on deliveries.',
     included: 'In every plan',
     needs: 'Needs',
     box: 'Your store’s plan',
     count: ['feature', 'features'],
     rows: [
       ['Commission on sales', 'Zero'],
+      ['Fee on deliveries', 'Zero'],
       ['Activation', 'One-time fee'],
       ['Monthly fee', 'Fixed'],
     ],
@@ -234,7 +236,7 @@ const en: typeof pt = {
     title: 'Your team, the whole city, or both',
     list: [
       { t: 'Own fleet', d: 'Your couriers, employees or freelancers. You set the payout and follow every delivery.' },
-      { t: 'Open fleet', d: 'City couriers accept deliveries in the app. The platform keeps a share of the delivery fee on these runs only.' },
+      { t: 'Open fleet', d: 'City couriers accept deliveries in the app. Kovy keeps nothing from the delivery fee.' },
       { t: 'Both together', d: 'Your own team day to day and the open fleet at peak times, without changing systems.' },
     ],
     codeT: 'Delivery code',

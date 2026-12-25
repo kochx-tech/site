@@ -111,7 +111,7 @@ const pt = {
         points: [
           'Estoque integrado: o app inativa um produto ou lanche quando falta ingrediente.',
           'Entrega do seu jeito: entregadores gerais ou frota própria, com assalariados ou freelancers.',
-          'Sem comissão sobre as vendas. Taxa de ativação por funcionalidade e mensalidade, com o plano montado pela loja.',
+          'Sem comissão por venda ou entrega. Taxa de ativação por funcionalidade e mensalidade, com o plano montado pela loja.',
           'Rastreio do entregador em tempo real no mapa, para o cliente não ficar sem saber onde está o pedido.',
           'Atendimento por IA no WhatsApp: gera pedidos e responde dúvidas.',
         ],
@@ -264,7 +264,7 @@ const en: typeof pt = {
         points: [
           'Integrated stock: the app deactivates a product or dish when an ingredient runs out.',
           'Delivery your way: general couriers or your own fleet, salaried or freelance.',
-          'No commission on sales. An activation fee per feature plus a monthly fee, with the plan built by the store.',
+          'No commission on sales or deliveries. An activation fee per feature plus a monthly fee, with the plan built by the store.',
           'Live courier tracking on a map, so customers are never left wondering where the order is.',
           'AI support on WhatsApp: creates orders and answers questions.',
         ],
