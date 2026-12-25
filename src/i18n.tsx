@@ -19,7 +19,10 @@ function initialLang(): Lang {
   return navigator.language?.toLowerCase().startsWith('en') ? 'en' : 'pt'
 }
 
-export function LangProvider({ children }: { children: ReactNode }) {
+type Meta = Record<Lang, { title: string; description: string }>
+
+/** `meta` troca título e descrição da aba em páginas que não são a home. */
+export function LangProvider({ children, meta }: { children: ReactNode; meta?: Meta }) {
   const [lang, setLangState] = useState<Lang>(initialLang)
 
   const setLang = useCallback((l: Lang) => {
@@ -33,9 +36,10 @@ export function LangProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en'
-    document.title = content[lang].meta.title
-    document.querySelector('meta[name="description"]')?.setAttribute('content', content[lang].meta.description)
-  }, [lang])
+    const m = meta?.[lang] ?? content[lang].meta
+    document.title = m.title
+    document.querySelector('meta[name="description"]')?.setAttribute('content', m.description)
+  }, [lang, meta])
 
   const value = useMemo(() => ({ lang, t: content[lang], setLang }), [lang, setLang])
   return <LangContext.Provider value={value}>{children}</LangContext.Provider>

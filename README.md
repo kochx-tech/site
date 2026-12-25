@@ -20,7 +20,9 @@ src/
   lib/symbol.ts         símbolo montado pelas medidas do brandbook (M=14, R=41, r=R/√3)
   components/           Symbol, GridBackground (malha de módulos), Reveal, Header, Footer
   sections/             Hero, Brand, Positioning, Services, Process, Name, Contact
+  allzy/                página /allzy: textos em allzy/content.ts, estilos em allzy/allzy.css
   styles.css            tokens do brandbook: cores, Archivo e JetBrains Mono, escala tipográfica
+allzy/index.html        entrada da rota /allzy (título e imagem de compartilhamento próprios)
 public/                 favicon (versão sólida) e og.png
 ```
 

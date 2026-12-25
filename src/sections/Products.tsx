@@ -27,7 +27,10 @@ export function Products() {
               <span className="product-n label">{it.n}</span>
 
               <div className="product-main">
-                <h3>{it.name}</h3>
+                <h3>
+                  {it.icon && <img src={it.icon} alt="" width={44} height={44} />}
+                  {it.name}
+                </h3>
                 <p className="label product-kind">{it.kind}</p>
               </div>
 
@@ -56,11 +59,11 @@ export function Products() {
                 <span className={`status ${it.state}`}>
                   <i aria-hidden="true" />
                   {it.status}
-                  {(it.state === 'demo' || it.state === 'idea') && <b aria-hidden="true">_</b>}
+                  {(it.state === 'demo' || it.state === 'beta') && <b aria-hidden="true">_</b>}
                 </span>
                 {it.href && (
-                  <a className="product-link" href={it.href} target="_blank" rel="noopener noreferrer">
-                    {p.open} <span aria-hidden="true">↗</span>
+                  <a className="product-link" href={it.href} {...(it.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                    {it.link ?? p.open} <span aria-hidden="true">{it.href.startsWith('http') ? '↗' : '→'}</span>
                   </a>
                 )}
               </div>

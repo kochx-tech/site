@@ -1,7 +1,8 @@
 import { useLang } from '../i18n'
 import { Logo } from './Symbol'
 
-export function Footer() {
+/** `home` prefixa as âncoras quando o rodapé aparece fora da home. */
+export function Footer({ home = '' }: { home?: string }) {
   const { t } = useLang()
   return (
     <footer className="footer dark">
@@ -9,7 +10,7 @@ export function Footer() {
         <Logo size={44} />
         <nav className="footer-nav" aria-label="Rodapé">
           {t.nav.map((n) => (
-            <a key={n.id} href={`#${n.id}`}>
+            <a key={n.id} href={`${home}#${n.id}`}>
               {n.label}
             </a>
           ))}
