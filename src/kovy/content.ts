@@ -1,0 +1,278 @@
+import type { Lang } from '../content'
+
+/* Textos da página /kovy. Fonte: "Kovy — Apresentação para comerciantes de Rolante-RS" e o protótipo kovy-web.
+   Sem valores: os preços da demonstração ainda serão definidos com os primeiros parceiros.
+   "Sem comissão" vale para as vendas. Na frota aberta há retenção de parte da taxa de entrega. */
+
+export interface Module {
+  id: string
+  name: string
+  d: string
+  /** módulos que precisam estar ligados antes */
+  needs?: string
+  required?: boolean
+}
+
+const pt = {
+  meta: {
+    title: 'Kovy — Delivery sem comissão sobre as vendas',
+    description: 'O delivery que cabe no bolso do comércio de Rolante. Estoque integrado, entrega do seu jeito, rastreio e WhatsApp com IA. Um projeto KochX, em validação.',
+  },
+  back: 'KochX',
+  backLabel: 'Voltar ao site da KochX',
+  status: 'Em validação com o comércio',
+  hero: {
+    title: 'O delivery que cabe no bolso do comércio de Rolante',
+    sub: 'Estoque que se cuida sozinho, entrega do seu jeito, rastreio em tempo real e atendimento pelo WhatsApp. Sem comissão sobre as suas vendas.',
+    cta: 'Quero conversar',
+    more: 'Montar meu plano',
+    map: 'Mapa das ruas de Rolante com uma entrega saindo da padaria até o bairro Morada do Sol',
+    from: 'Padaria',
+    to: 'Cliente',
+    card: 'Pedido a caminho',
+    cardSub: 'Rota simulada pelas ruas da cidade',
+  },
+  pains: {
+    title: 'Onde o delivery pesa para quem vende',
+    before: 'Hoje',
+    after: 'No Kovy',
+    list: [
+      { a: 'Comissão a cada pedido. O custo muda de mês para mês.', b: 'Ativação e mensalidade fixa. Vender mais não custa mais.' },
+      { a: 'O cliente pede o que já acabou e a loja cancela.', b: 'Acabou o ingrediente, o item sai do cardápio sozinho.' },
+      { a: 'Entregador próprio, freelancer e terceiros misturados.', b: 'Frota própria, entregadores da cidade ou os dois, com repasse claro.' },
+      { a: '“Cadê meu pedido?” o dia inteiro.', b: 'O cliente acompanha a entrega no mapa.' },
+    ],
+  },
+  plan: {
+    title: 'Monte o seu plano',
+    sub: 'Ative só o que a sua loja usa. Cada funcionalidade tem uma taxa única de ativação e entra na mensalidade.',
+    included: 'Em todo plano',
+    needs: 'Precisa de',
+    box: 'O plano da sua loja',
+    count: ['funcionalidade', 'funcionalidades'],
+    rows: [
+      ['Comissão sobre as vendas', 'Zero'],
+      ['Ativação', 'Taxa única'],
+      ['Mensalidade', 'Fixa'],
+    ],
+    note: 'Os valores serão definidos com os primeiros parceiros. Nada está sendo cobrado agora.',
+    cta: 'Enviar este plano para conversar',
+    subject: 'Quero conversar sobre o Kovy',
+    body: 'Olá! Montei este plano no site do Kovy:',
+    bodyEnd: 'Minha loja:\nCidade:\nMelhor horário para conversar:',
+    modules: [
+      { id: 'orders', name: 'Pedidos e catálogo', d: 'Vitrine, carrinho e painel de pedidos.', required: true },
+      { id: 'stock', name: 'Estoque integrado', d: 'Insumos, ficha técnica e alerta de mínimo.' },
+      { id: 'pause', name: 'Pausa por ingrediente', d: 'O produto sai do ar quando falta insumo.', needs: 'stock' },
+      { id: 'couriers', name: 'Gestão de entregadores', d: 'Cadastro, atribuição e repasses.' },
+      { id: 'own', name: 'Frota própria', d: 'Assalariados ou freelancers da loja.', needs: 'couriers' },
+      { id: 'open', name: 'Entregadores da cidade', d: 'Publica corridas para a frota aberta.', needs: 'couriers' },
+      { id: 'track', name: 'Rastreio em tempo real', d: 'Mapa e previsão de chegada para o cliente.', needs: 'couriers' },
+      { id: 'wpp', name: 'WhatsApp com IA', d: 'Recebe pedidos e tira dúvidas.' },
+      { id: 'coupons', name: 'Cupons', d: 'Desconto em percentual ou valor fixo.' },
+      { id: 'reports', name: 'Relatórios', d: 'Vendas, despesas e lucro.' },
+    ] as Module[],
+  },
+  stock: {
+    title: 'O item acaba, o cardápio se ajusta',
+    sub: 'Cada produto conhece os seus ingredientes. Toque em um deles para simular que acabou.',
+    ing: 'Ingredientes',
+    menu: 'Cardápio',
+    on: 'Disponível',
+    off: 'Indisponível',
+    out: 'Acabou',
+    ok: 'Em estoque',
+    items: ['Massa', 'Queijo', 'Calabresa', 'Refrigerante'],
+    dishes: [
+      { n: 'Pizza marguerita', r: [0, 1] },
+      { n: 'Pizza calabresa', r: [0, 1, 2] },
+      { n: 'Refrigerante 2 L', r: [3] },
+    ],
+  },
+  multi: {
+    title: 'Um pedido, várias lojas da cidade',
+    p: 'O cliente compra na padaria e no mercado de uma vez. O pedido é dividido: cada loja recebe só a sua parte, com entrega e pagamento próprios.',
+    order: 'Pedido do cliente',
+    parts: [
+      { s: 'Padaria', i: ['Pão francês', 'Bolo de cenoura'] },
+      { s: 'Mercado', i: ['Café 500 g', 'Leite 1 L'] },
+    ],
+    own: 'Entrega e pagamento próprios',
+  },
+  delivery: {
+    title: 'Sua equipe, a cidade inteira, ou os dois',
+    list: [
+      { t: 'Frota própria', d: 'Seus entregadores, assalariados ou freelancers. Você define o repasse e acompanha cada corrida.' },
+      { t: 'Frota aberta', d: 'Entregadores da cidade aceitam corridas pelo app. A plataforma retém uma parcela só da taxa de entrega dessas corridas.' },
+      { t: 'Os dois juntos', d: 'A equipe própria no dia a dia e a frota aberta nos horários de pico, sem trocar de sistema.' },
+    ],
+    codeT: 'Código de recebimento',
+    codeD: 'Quem paga pelo app recebe um código. A entrega só é concluída com ele.',
+  },
+  wpp: {
+    title: 'WhatsApp que atende e anota o pedido',
+    points: ['Mostra o cardápio, o horário e a taxa de entrega.', 'Recebe o pedido sem o cliente sair da conversa.', 'Chama uma pessoa da equipe quando você definir.'],
+    label: 'Conversa de demonstração',
+    chat: [
+      { me: false, t: 'Oi! Sou o atendente virtual da Padaria. Em que posso ajudar?' },
+      { me: true, t: 'Tem bolo de cenoura hoje?' },
+      { me: false, t: 'Tem sim. Quer que eu anote um para entrega ou retirada?' },
+      { me: true, t: 'Entrega, por favor' },
+      { me: false, t: 'Anotado. Me confirma o endereço?' },
+    ],
+  },
+  screens: {
+    title: 'O protótipo já navega',
+    sub: 'Telas de lojista, cliente, entregador e administração, com dados de demonstração.',
+    list: ['Fila de pedidos do lojista', 'App do entregador'],
+  },
+  road: {
+    title: 'Em que pé estamos',
+    list: [
+      { k: 'Feito', t: 'Protótipo navegável', d: 'Todas as telas funcionando com dados de demonstração.' },
+      { k: 'Agora', t: 'Conversa com comerciantes', d: 'Ouvir quem vende em Rolante para validar o que faz sentido e o que falta.' },
+      { k: 'Próximo', t: 'Piloto na cidade', d: 'Começar com poucas lojas parceiras, ajustar com o uso real e então lançar.' },
+    ],
+  },
+  end: {
+    title: 'Queremos ouvir você',
+    p: 'Sem custo e sem compromisso. O que importa agora é a opinião de quem conhece o comércio daqui.',
+    qs: ['Você já vende por delivery? Por quais canais?', 'Quanto isso pesa hoje: comissão, taxas, tempo da equipe?', 'Qual função faria mais diferença na sua loja?'],
+    cta: 'Quero conversar',
+    by: 'Um projeto da KochX Technologies, de Rolante-RS.',
+    osm: 'Ruas do mapa: © colaboradores do OpenStreetMap. Lojas, pedidos e pessoas das telas são fictícios. WhatsApp é marca da Meta.',
+  },
+}
+
+const en: typeof pt = {
+  meta: {
+    title: 'Kovy — Delivery with no commission on sales',
+    description: 'Delivery that fits the budget of local businesses in Rolante, Brazil. Integrated stock, flexible delivery, tracking and AI on WhatsApp. A KochX project, in validation.',
+  },
+  back: 'KochX',
+  backLabel: 'Back to the KochX site',
+  status: 'In validation with local stores',
+  hero: {
+    title: 'Delivery that fits the budget of local stores in Rolante',
+    sub: 'Stock that looks after itself, delivery your way, live tracking and service over WhatsApp. No commission on your sales.',
+    cta: 'Let’s talk',
+    more: 'Build my plan',
+    map: 'Map of the streets of Rolante with a delivery going from the bakery to the Morada do Sol district',
+    from: 'Bakery',
+    to: 'Customer',
+    card: 'Order on its way',
+    cardSub: 'Simulated route on the city’s streets',
+  },
+  pains: {
+    title: 'Where delivery weighs on those who sell',
+    before: 'Today',
+    after: 'With Kovy',
+    list: [
+      { a: 'Commission on every order. The cost changes from month to month.', b: 'Activation and a fixed monthly fee. Selling more does not cost more.' },
+      { a: 'Customers order what has run out and the store cancels.', b: 'When an ingredient runs out, the item leaves the menu by itself.' },
+      { a: 'In-house couriers, freelancers and third parties all mixed up.', b: 'Your own fleet, city couriers or both, with clear payouts.' },
+      { a: '“Where’s my order?” all day long.', b: 'Customers follow the delivery on the map.' },
+    ],
+  },
+  plan: {
+    title: 'Build your plan',
+    sub: 'Turn on only what your store uses. Each feature has a one-time activation fee and joins the monthly fee.',
+    included: 'In every plan',
+    needs: 'Needs',
+    box: 'Your store’s plan',
+    count: ['feature', 'features'],
+    rows: [
+      ['Commission on sales', 'Zero'],
+      ['Activation', 'One-time fee'],
+      ['Monthly fee', 'Fixed'],
+    ],
+    note: 'Prices will be set with the first partners. Nothing is being charged now.',
+    cta: 'Send this plan and talk',
+    subject: 'I want to talk about Kovy',
+    body: 'Hi! I built this plan on the Kovy site:',
+    bodyEnd: 'My store:\nCity:\nBest time to talk:',
+    modules: [
+      { id: 'orders', name: 'Orders and catalog', d: 'Storefront, cart and order board.', required: true },
+      { id: 'stock', name: 'Integrated stock', d: 'Ingredients, recipes and low-stock alerts.' },
+      { id: 'pause', name: 'Pause by ingredient', d: 'The product goes offline when an input runs out.', needs: 'stock' },
+      { id: 'couriers', name: 'Courier management', d: 'Registration, assignment and payouts.' },
+      { id: 'own', name: 'Own fleet', d: 'The store’s employees or freelancers.', needs: 'couriers' },
+      { id: 'open', name: 'City couriers', d: 'Publishes deliveries to the open fleet.', needs: 'couriers' },
+      { id: 'track', name: 'Live tracking', d: 'Map and arrival estimate for the customer.', needs: 'couriers' },
+      { id: 'wpp', name: 'WhatsApp with AI', d: 'Takes orders and answers questions.' },
+      { id: 'coupons', name: 'Coupons', d: 'Percentage or fixed discounts.' },
+      { id: 'reports', name: 'Reports', d: 'Sales, expenses and profit.' },
+    ],
+  },
+  stock: {
+    title: 'The item runs out, the menu adjusts',
+    sub: 'Each product knows its ingredients. Tap one to simulate that it ran out.',
+    ing: 'Ingredients',
+    menu: 'Menu',
+    on: 'Available',
+    off: 'Unavailable',
+    out: 'Ran out',
+    ok: 'In stock',
+    items: ['Dough', 'Cheese', 'Pepperoni', 'Soft drink'],
+    dishes: [
+      { n: 'Margherita pizza', r: [0, 1] },
+      { n: 'Pepperoni pizza', r: [0, 1, 2] },
+      { n: 'Soft drink 2 L', r: [3] },
+    ],
+  },
+  multi: {
+    title: 'One order, several stores in town',
+    p: 'Customers buy from the bakery and the supermarket at once. The order is split: each store gets only its part, with its own delivery and payment.',
+    order: 'Customer’s order',
+    parts: [
+      { s: 'Bakery', i: ['Bread rolls', 'Carrot cake'] },
+      { s: 'Supermarket', i: ['Coffee 500 g', 'Milk 1 L'] },
+    ],
+    own: 'Own delivery and payment',
+  },
+  delivery: {
+    title: 'Your team, the whole city, or both',
+    list: [
+      { t: 'Own fleet', d: 'Your couriers, employees or freelancers. You set the payout and follow every delivery.' },
+      { t: 'Open fleet', d: 'City couriers accept deliveries in the app. The platform keeps a share of the delivery fee on these runs only.' },
+      { t: 'Both together', d: 'Your own team day to day and the open fleet at peak times, without changing systems.' },
+    ],
+    codeT: 'Delivery code',
+    codeD: 'Customers who pay in the app get a code. The delivery is only completed with it.',
+  },
+  wpp: {
+    title: 'WhatsApp that answers and takes the order',
+    points: ['Shows the menu, opening hours and delivery fee.', 'Takes the order without leaving the chat.', 'Calls someone from your team when you decide it should.'],
+    label: 'Demonstration chat',
+    chat: [
+      { me: false, t: 'Hi! I’m the bakery’s virtual assistant. How can I help?' },
+      { me: true, t: 'Do you have carrot cake today?' },
+      { me: false, t: 'We do. Shall I put one down for delivery or pickup?' },
+      { me: true, t: 'Delivery, please' },
+      { me: false, t: 'Noted. Can you confirm the address?' },
+    ],
+  },
+  screens: {
+    title: 'The prototype already works',
+    sub: 'Merchant, customer, courier and admin screens, in Portuguese, with demonstration data.',
+    list: ['Merchant’s order board', 'Courier app'],
+  },
+  road: {
+    title: 'Where we are',
+    list: [
+      { k: 'Done', t: 'Clickable prototype', d: 'Every screen working with demonstration data.' },
+      { k: 'Now', t: 'Talking to store owners', d: 'Hearing those who sell in Rolante to validate what makes sense and what is missing.' },
+      { k: 'Next', t: 'Pilot in the city', d: 'Start with a few partner stores, adjust with real use and then launch.' },
+    ],
+  },
+  end: {
+    title: 'We want to hear you',
+    p: 'No cost and no commitment. What matters now is the opinion of those who know local commerce.',
+    qs: ['Do you already sell by delivery? Through which channels?', 'How much does it weigh today: commission, fees, team time?', 'Which feature would make the biggest difference in your store?'],
+    cta: 'Let’s talk',
+    by: 'A project by KochX Technologies, from Rolante, Brazil.',
+    osm: 'Map streets: © OpenStreetMap contributors. Stores, orders and people on the screens are fictional. WhatsApp is a trademark of Meta.',
+  },
+}
+
+export const kovy: Record<Lang, typeof pt> = { pt, en }

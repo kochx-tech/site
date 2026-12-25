@@ -73,7 +73,7 @@ const pt = {
   products: {
     label: '04 — PRODUTOS / PRODUCTS',
     title: ['Produtos', 'próprios.'],
-    sub: 'Projetos da KochX, fora do trabalho para clientes. Um no ar, um em fase de testes e um em demonstração.',
+    sub: 'Projetos da KochX, fora do trabalho para clientes. Um no ar, um em fase de testes e um em validação com o mercado.',
     open: 'Ver no GitHub',
     soon: 'Mais detalhes em breve.',
     items: [
@@ -111,12 +111,15 @@ const pt = {
         points: [
           'Estoque integrado: o app inativa um produto ou lanche quando falta ingrediente.',
           'Entrega do seu jeito: entregadores gerais ou frota própria, com assalariados ou freelancers.',
-          'Sem comissão por venda ou entrega. Taxa de ativação por funcionalidade e mensalidade, com o plano montado pela loja.',
+          'Sem comissão sobre as vendas. Taxa de ativação por funcionalidade e mensalidade, com o plano montado pela loja.',
           'Rastreio do entregador em tempo real no mapa, para o cliente não ficar sem saber onde está o pedido.',
           'Atendimento por IA no WhatsApp: gera pedidos e responde dúvidas.',
         ],
-        status: 'EM DEMONSTRAÇÃO',
+        status: 'EM VALIDAÇÃO',
         state: 'demo',
+        href: './kovy/',
+        link: 'Conhecer o Kovy',
+        icon: './kovy-simbolo.svg',
       },
     ] as Product[],
   },
@@ -223,7 +226,7 @@ const en: typeof pt = {
   products: {
     label: '04 — PRODUCTS / PRODUTOS',
     title: ['Our own', 'products.'],
-    sub: 'KochX projects, outside client work. One live, one in testing and one in demo.',
+    sub: 'KochX projects, outside client work. One live, one in testing and one in market validation.',
     open: 'View on GitHub',
     soon: 'More details soon.',
     items: [
@@ -261,12 +264,15 @@ const en: typeof pt = {
         points: [
           'Integrated stock: the app deactivates a product or dish when an ingredient runs out.',
           'Delivery your way: general couriers or your own fleet, salaried or freelance.',
-          'No commission on sales or deliveries. An activation fee per feature plus a monthly fee, with the plan built by the store.',
+          'No commission on sales. An activation fee per feature plus a monthly fee, with the plan built by the store.',
           'Live courier tracking on a map, so customers are never left wondering where the order is.',
           'AI support on WhatsApp: creates orders and answers questions.',
         ],
-        status: 'IN DEMO',
+        status: 'IN VALIDATION',
         state: 'demo',
+        href: './kovy/',
+        link: 'Meet Kovy',
+        icon: './kovy-simbolo.svg',
       },
     ] as Product[],
   },

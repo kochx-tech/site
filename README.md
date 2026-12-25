@@ -21,8 +21,9 @@ src/
   components/           Symbol, GridBackground (malha de módulos), Reveal, Header, Footer
   sections/             Hero, Brand, Positioning, Services, Process, Name, Contact
   allzy/                página /allzy: textos em allzy/content.ts, estilos em allzy/allzy.css
+  kovy/                 página /kovy: textos em kovy/content.ts, estilos em kovy/kovy.css, mapa em kovy/map.ts
   styles.css            tokens do brandbook: cores, Archivo e JetBrains Mono, escala tipográfica
-allzy/index.html        entrada da rota /allzy (título e imagem de compartilhamento próprios)
+allzy/ e kovy/          entradas das rotas /allzy e /kovy (título e imagem de compartilhamento próprios)
 public/                 favicon (versão sólida) e og.png
 ```
 

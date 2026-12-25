@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Página não encontrada — KochX Technologies</title>
+    <script>
+      // O GitHub Pages diferencia maiúsculas: /Kovy e /ALLZY levam para a página certa.
+      var m = location.pathname.match(/^\/(kovy|allzy)\/?$/i)
+      if (m && location.pathname.split('/')[1] !== m[1].toLowerCase()) location.replace('/' + m[1].toLowerCase() + '/' + location.search + location.hash)
+    </script>
+    <style>
+      body { margin: 0; min-height: 100vh; display: grid; place-content: center; gap: 16px; padding: 24px; background: #0b0b0a; color: #fff; font: 18px/1.5 Archivo, system-ui, sans-serif; }
+      h1 { margin: 0; font-size: 48px; line-height: 1; letter-spacing: -0.04em; }
+      a { color: #fff; }
+    </style>
+  </head>
+  <body>
+    <h1>Página não encontrada.</h1>
+    <a href="/">Voltar para kochx.com.br</a>
+  </body>
+</html>
