@@ -27,7 +27,6 @@ const SCREEN: Record<AreaId, string> = { hoje, corpo: corpo3d, rotina: agenda, i
 const ART: Record<AreaId, string> = { hoje: iHoje, corpo: iCorpo, rotina: iRotina, ingles: iIngles, financas: iFinancas, devocional: iDevocional }
 const STEPS = [falar, entendi, hoje2]
 const OUTSIDE = [barra, widget]
-const HOME = import.meta.env.DEV ? '/' : '../'
 const MAIL = 'contato@kochx.com.br'
 
 const tint = (a: AreaId) => ({ '--c': COLORS[a] }) as CSSProperties
@@ -37,7 +36,7 @@ function Phone({ src, alt }: { src: string; alt: string }) {
 }
 
 export function AllzyPage() {
-  const { lang, setLang } = useLang()
+  const { lang, home, setLang } = useLang()
   const t = allzy[lang]
   const [pick, setPick] = useState(0)
   const mail = `mailto:${MAIL}?subject=${encodeURIComponent(t.end.subject)}`
@@ -50,7 +49,7 @@ export function AllzyPage() {
       <header className="az-top">
         <div className="container az-top-in">
           <a className="az-lockup" href="#top" aria-label="Allzy, powered by KochX">
-            <img src={`${HOME}allzy-simbolo.svg`} alt="" width={46} height={46} />
+            <img src="/allzy-simbolo.svg" alt="" width={46} height={46} />
             <span>
               <b>Allzy</b>
               <small>Powered by <Symbol size={13} /> <em>KochX</em></small>
@@ -62,7 +61,7 @@ export function AllzyPage() {
               <span aria-hidden="true">/</span>
               <button className={lang === 'en' ? 'on' : ''} onClick={() => setLang('en')} aria-pressed={lang === 'en'}>EN</button>
             </div>
-            <a className="az-back" href={HOME} aria-label={t.backLabel}>← {t.back}</a>
+            <a className="az-back" href={home} aria-label={t.backLabel}>← {t.back}</a>
           </div>
         </div>
       </header>
@@ -194,8 +193,8 @@ export function AllzyPage() {
               </div>
               <div>
                 <h3>{t.faq.title}</h3>
-                {t.faq.items.map((f) => (
-                  <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>
+                {t.faq.items.map((f, i) => (
+                  <details key={f.q} open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>
                 ))}
               </div>
             </div>
@@ -208,13 +207,13 @@ export function AllzyPage() {
               <h2>{t.end.title}</h2>
               <p className="az-sub">{t.end.p}</p>
               <div className="az-row"><a className="az-btn" style={tint('hoje')} href={mail}>{t.end.cta}</a></div>
-              <p className="az-kochx">{t.end.kochx} <a href={`${HOME}#contato`}>{t.end.kochxCta}</a></p>
+              <p className="az-kochx">{t.end.kochx} <a href={`${home}#contato`}>{t.end.kochxCta}</a></p>
               <p className="az-note">{t.credits}</p>
             </Reveal>
           </div>
         </section>
       </main>
-      <Footer home={HOME} />
+      <Footer home={home} />
     </div>
   )
 }

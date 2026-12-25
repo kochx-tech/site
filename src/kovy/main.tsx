@@ -10,12 +10,11 @@ import '@fontsource/inter/600.css'
 import '../styles.css'
 import './kovy.css'
 import { LangProvider } from '../i18n'
-import { kovy } from './content'
 import { KovyPage } from './KovyPage'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <LangProvider meta={{ pt: kovy.pt.meta, en: kovy.en.meta }}>
+    <LangProvider>
       <KovyPage />
     </LangProvider>
   </StrictMode>,

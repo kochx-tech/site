@@ -1,5 +1,6 @@
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
+import type { Lang } from './content'
 import { LangProvider } from './i18n'
 import { Brand } from './sections/Brand'
 import { Contact } from './sections/Contact'
@@ -10,9 +11,9 @@ import { Process } from './sections/Process'
 import { Products } from './sections/Products'
 import { Services } from './sections/Services'
 
-export default function App() {
+export default function App({ lang }: { lang?: Lang }) {
   return (
-    <LangProvider>
+    <LangProvider lang={lang}>
       <Header />
       <main>
         <Hero />

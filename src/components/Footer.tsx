@@ -3,7 +3,7 @@ import { Logo } from './Symbol'
 
 /** `home` prefixa as âncoras quando o rodapé aparece fora da home. */
 export function Footer({ home = '' }: { home?: string }) {
-  const { t } = useLang()
+  const { t, home: root } = useLang()
   return (
     <footer className="footer dark">
       <div className="container footer-inner">
@@ -14,6 +14,8 @@ export function Footer({ home = '' }: { home?: string }) {
               {n.label}
             </a>
           ))}
+          <a href={`${root}allzy/`}>Allzy</a>
+          <a href={`${root}kovy/`}>Kovy</a>
         </nav>
         <a className="label to-top" href="#top">
           {t.footer.top} ↑

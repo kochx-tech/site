@@ -135,6 +135,14 @@
 .kv-fine svg { flex: none; }
 .kv-fine p { max-width: 70ch; }
 
+.kv-faq { align-items: start; }
+.kv-faq details { border-bottom: 1px solid #c9c2e6; }
+.kv-faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; font-weight: 600; font-size: 18px; line-height: 1.4; }
+.kv-faq summary::-webkit-details-marker { display: none; }
+.kv-faq summary::after { content: '+'; color: var(--v); }
+.kv-faq details[open] summary::after { content: '−'; }
+.kv-faq details p { color: var(--sl); padding-bottom: 20px; line-height: 1.55; }
+
 @media (max-width: 980px) {
   .kv-hero .container, .kv-two, .kv-plan { grid-template-columns: minmax(0, 1fr); }
   .kv-hero { min-height: 0; padding-top: 104px; }

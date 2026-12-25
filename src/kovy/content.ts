@@ -15,8 +15,8 @@ export interface Module {
 
 const pt = {
   meta: {
-    title: 'Kovy — Delivery sem comissão por venda ou entrega',
-    description: 'O delivery que cabe no bolso do comércio de Rolante. Estoque integrado, entrega do seu jeito, rastreio e WhatsApp com IA. Um projeto KochX, em validação.',
+    title: 'Kovy — Delivery sem comissão para o comércio local | KochX',
+    description: 'Kovy é o delivery sem comissão por venda ou entrega para o comércio de Rolante-RS: estoque integrado, rastreio e WhatsApp com IA. Um projeto KochX.',
   },
   back: 'KochX',
   backLabel: 'Voltar ao site da KochX',
@@ -135,6 +135,15 @@ const pt = {
       { k: 'Próximo', t: 'Piloto na cidade', d: 'Começar com poucas lojas parceiras, ajustar com o uso real e então lançar.' },
     ],
   },
+  faq: {
+    title: 'Perguntas sobre o Kovy',
+    items: [
+      { q: 'O que é o Kovy?', a: 'O Kovy é uma plataforma de delivery para o comércio local: padarias, mercados, restaurantes, lanchonetes e lojas. Reúne pedidos, estoque, entrega, rastreio e atendimento pelo WhatsApp. É um projeto da KochX Technologies, de Rolante-RS.' },
+      { q: 'O Kovy cobra comissão?', a: 'Não. O Kovy ganha só com a ativação e a mensalidade das funcionalidades que a loja escolhe. Nada sobre vendas e nada sobre entregas.' },
+      { q: 'O Kovy já está funcionando?', a: 'Ainda não. O protótipo está pronto e o projeto está em validação com comerciantes. O próximo passo é um piloto em Rolante.' },
+      { q: 'Quanto custa?', a: 'Os valores serão definidos com os primeiros parceiros.' },
+    ],
+  },
   end: {
     title: 'Queremos ouvir você',
     p: 'Sem custo e sem compromisso. O que importa agora é a opinião de quem conhece o comércio daqui.',
@@ -147,8 +156,8 @@ const pt = {
 
 const en: typeof pt = {
   meta: {
-    title: 'Kovy — Delivery with no commission on sales or deliveries',
-    description: 'Delivery that fits the budget of local businesses in Rolante, Brazil. Integrated stock, flexible delivery, tracking and AI on WhatsApp. A KochX project, in validation.',
+    title: 'Kovy — Commission-free delivery for local stores | KochX',
+    description: 'Kovy is delivery with no commission on sales or deliveries for local stores in Rolante, Brazil: integrated stock, tracking and AI on WhatsApp. By KochX.',
   },
   back: 'KochX',
   backLabel: 'Back to the KochX site',
@@ -265,6 +274,15 @@ const en: typeof pt = {
       { k: 'Done', t: 'Clickable prototype', d: 'Every screen working with demonstration data.' },
       { k: 'Now', t: 'Talking to store owners', d: 'Hearing those who sell in Rolante to validate what makes sense and what is missing.' },
       { k: 'Next', t: 'Pilot in the city', d: 'Start with a few partner stores, adjust with real use and then launch.' },
+    ],
+  },
+  faq: {
+    title: 'Questions about Kovy',
+    items: [
+      { q: 'What is Kovy?', a: 'Kovy is a delivery platform for local businesses: bakeries, supermarkets, restaurants, snack bars and shops. It brings together orders, stock, delivery, tracking and WhatsApp service. It is a project by KochX Technologies, from Rolante, Brazil.' },
+      { q: 'Does Kovy charge commission?', a: 'No. Kovy earns only from the activation and monthly fee of the features each store chooses. Nothing on sales and nothing on deliveries.' },
+      { q: 'Is Kovy already running?', a: 'Not yet. The prototype is ready and the project is being validated with store owners. The next step is a pilot in Rolante.' },
+      { q: 'How much does it cost?', a: 'Prices will be set with the first partners.' },
     ],
   },
   end: {

@@ -29,8 +29,8 @@ export interface Phrase {
 
 const pt = {
   meta: {
-    title: 'Allzy — Seu dia, montado.',
-    description: 'Corpo, rotina, inglês, finanças e devocional em um app só, por voz. Um produto KochX, em fase de testes.',
+    title: 'Allzy — App que organiza o seu dia inteiro | KochX',
+    description: 'Allzy é um app para iPhone que reúne dieta, treino, rotina, inglês, finanças e devocional. Você conta por voz e ele organiza. Em fase de testes, pela KochX.',
   },
   back: 'KochX',
   backLabel: 'Voltar ao site da KochX',
@@ -118,8 +118,9 @@ const pt = {
     not: ['Não substitui nutricionista nem personal.', 'Não acerta calorias por foto: estima.', 'Não avalia pronúncia.', 'Não se conecta ao seu banco.'],
   },
   faq: {
-    title: 'Perguntas',
+    title: 'Perguntas sobre o Allzy',
     items: [
+      { q: 'O que é o Allzy?', a: 'O Allzy é um app pessoal para iPhone que organiza o dia inteiro: dieta, treino, rotina, inglês, finanças e devocional em um lugar só, com registro por voz, foto ou toque. É um produto da KochX Technologies, de Rolante-RS.' },
       { q: 'Já posso baixar?', a: 'Ainda não. O Allzy está em fase de testes e não está na App Store.' },
       { q: 'Vai ter para Android?', a: 'Hoje ele existe só para iPhone, com iOS 26.1 ou mais novo. Usa recursos próprios do aparelho, como a barra do topo e o alarme do sistema.' },
       { q: 'Quanto custa?', a: 'O preço ainda não foi definido.' },
@@ -141,8 +142,8 @@ const pt = {
 
 const en: typeof pt = {
   meta: {
-    title: 'Allzy — Your day, assembled.',
-    description: 'Body, routine, English, money and devotional in a single app, by voice. A KochX product, currently in testing.',
+    title: 'Allzy — The app that organizes your whole day | KochX',
+    description: 'Allzy is an iPhone app that brings together diet, workouts, routine, English, money and devotional. Say it and it organizes. In testing, by KochX.',
   },
   back: 'KochX',
   backLabel: 'Back to the KochX site',
@@ -230,8 +231,9 @@ const en: typeof pt = {
     not: ['It does not replace a nutritionist or trainer.', 'It does not nail calories from a photo: it estimates.', 'It does not grade pronunciation.', 'It does not connect to your bank.'],
   },
   faq: {
-    title: 'Questions',
+    title: 'Questions about Allzy',
     items: [
+      { q: 'What is Allzy?', a: 'Allzy is a personal iPhone app that organizes your whole day: diet, workouts, routine, English, money and devotional in one place, logged by voice, photo or touch. It is made by KochX Technologies, from Rolante, Brazil.' },
       { q: 'Can I download it?', a: 'Not yet. Allzy is in testing and is not on the App Store.' },
       { q: 'Will there be an Android version?', a: 'Today it exists only for iPhone, on iOS 26.1 or later. It uses features of the device, such as the top bar and the system alarm.' },
       { q: 'How much does it cost?', a: 'The price has not been set yet.' },

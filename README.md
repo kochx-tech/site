@@ -16,7 +16,7 @@ npm run preview    # serve o build
 ```
 src/
   content.ts            textos em PT e EN (edite aqui para mudar o conteúdo)
-  i18n.tsx              idioma: padrão do navegador, com troca PT/EN
+  i18n.tsx              idioma: pelo endereço: português na raiz, inglês em /en/
   lib/symbol.ts         símbolo montado pelas medidas do brandbook (M=14, R=41, r=R/√3)
   components/           Symbol, GridBackground (malha de módulos), Reveal, Header, Footer
   sections/             Hero, Brand, Positioning, Services, Process, Name, Contact
@@ -26,6 +26,12 @@ src/
 allzy/ e kovy/          entradas das rotas /allzy e /kovy (título e imagem de compartilhamento próprios)
 public/                 favicon (versão sólida) e og.png
 ```
+
+## SEO
+
+- `npm run build` gera o HTML completo de cada página, em português (`/`, `/allzy/`, `/kovy/`) e inglês (`/en/...`), a partir de `src/prerender.tsx`.
+- Títulos e descrições: `meta` em cada `content.ts`. Dados estruturados (empresa e produtos): `src/prerender.tsx`.
+- `sitemap.xml` e `robots.txt` saem do mesmo passo.
 
 ## Marca
 

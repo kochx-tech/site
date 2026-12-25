@@ -21,7 +21,7 @@ export interface Product {
 const pt = {
   meta: {
     title: 'KochX Technologies — Software sob medida',
-    description: 'Software sob medida: web, mobile e APIs. Escopo fechado, prazo real. Excelência como padrão.',
+    description: 'Software sob medida: web, mobile e APIs, com escopo fechado e prazo real. Criadora do Allzy, do Kovy e do DevFlow. Empresa de Rolante-RS.',
   },
   nav: [
     { id: 'marca', label: 'A marca' },
@@ -89,9 +89,9 @@ const pt = {
         ],
         status: 'EM TESTES',
         state: 'beta',
-        href: './allzy/',
+        href: '/allzy/',
         link: 'Conhecer o Allzy',
-        icon: './allzy-simbolo.svg',
+        icon: '/allzy-simbolo.svg',
       },
       {
         n: '02',
@@ -117,9 +117,9 @@ const pt = {
         ],
         status: 'EM VALIDAÇÃO',
         state: 'demo',
-        href: './kovy/',
+        href: '/kovy/',
         link: 'Conhecer o Kovy',
-        icon: './kovy-simbolo.svg',
+        icon: '/kovy-simbolo.svg',
       },
     ] as Product[],
   },
@@ -174,7 +174,7 @@ const pt = {
 const en: typeof pt = {
   meta: {
     title: 'KochX Technologies — Custom software',
-    description: 'Custom software: web, mobile and APIs. Fixed scope, real deadlines. Excellence by default.',
+    description: 'Custom software: web, mobile and APIs, with fixed scope and real deadlines. Makers of Allzy, Kovy and DevFlow. Based in Rolante, Brazil.',
   },
   nav: [
     { id: 'marca', label: 'The brand' },
@@ -242,9 +242,9 @@ const en: typeof pt = {
         ],
         status: 'IN TESTING',
         state: 'beta',
-        href: './allzy/',
+        href: '/en/allzy/',
         link: 'Meet Allzy',
-        icon: './allzy-simbolo.svg',
+        icon: '/allzy-simbolo.svg',
       },
       {
         n: '02',
@@ -270,9 +270,9 @@ const en: typeof pt = {
         ],
         status: 'IN VALIDATION',
         state: 'demo',
-        href: './kovy/',
+        href: '/en/kovy/',
         link: 'Meet Kovy',
-        icon: './kovy-simbolo.svg',
+        icon: '/kovy-simbolo.svg',
       },
     ] as Product[],
   },

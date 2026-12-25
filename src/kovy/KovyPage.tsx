@@ -9,7 +9,6 @@ import { DISTRICTS, FROM, ROUTE, STREETS, TO } from './map'
 import pedidos from './img/pedidos.webp'
 import entregador from './img/entregador.webp'
 
-const HOME = import.meta.env.DEV ? '/' : '../'
 const MAIL = 'contato@kochx.com.br'
 const mailto = (subject: string, body = '') => `mailto:${MAIL}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ''}`
 
@@ -36,7 +35,7 @@ function CityMap({ label, from, to }: { label: string; from: string; to: string 
 }
 
 export function KovyPage() {
-  const { lang, setLang } = useLang()
+  const { lang, home, setLang } = useLang()
   const t = kovy[lang]
   const [on, setOn] = useState<string[]>(['orders', 'stock', 'pause'])
   const [out, setOut] = useState<number[]>([2])
@@ -65,7 +64,7 @@ export function KovyPage() {
               <span aria-hidden="true">/</span>
               <button className={lang === 'en' ? 'on' : ''} onClick={() => setLang('en')} aria-pressed={lang === 'en'}>EN</button>
             </div>
-            <a className="kv-back" href={HOME} aria-label={t.backLabel}>← {t.back}</a>
+            <a className="kv-back" href={home} aria-label={t.backLabel}>← {t.back}</a>
           </div>
         </div>
       </header>
@@ -206,6 +205,13 @@ export function KovyPage() {
           </div>
         </section>
 
+        <section className="kv-sec">
+          <div className="container kv-two kv-faq">
+            <h2>{t.faq.title}</h2>
+            <div>{t.faq.items.map((f, i) => <details key={f.q} open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+          </div>
+        </section>
+
         <section className="kv-sec kv-violet kv-end">
           <div className="container kv-two">
             <Reveal>
@@ -221,7 +227,7 @@ export function KovyPage() {
           <div className="container kv-fine"><KovyLogo width={140} /><p>{t.end.by}<br />{t.end.osm}</p></div>
         </section>
       </main>
-      <Footer home={HOME} />
+      <Footer home={home} />
     </div>
   )
 }
