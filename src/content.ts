@@ -81,7 +81,7 @@ const pt = {
         n: '01',
         name: 'Allzy',
         kind: 'APP PESSOAL PARA IPHONE',
-        d: 'Corpo, rotina, inglês, finanças e devocional em um app só. Você conta por voz ou foto o que aconteceu, confere e confirma. O app organiza o resto. Reúne o que antes eram dois projetos, Growly e Mahlzy.',
+        d: 'Corpo, rotina, inglês, finanças, devocional e notícias em um app só. Você conta por voz ou foto o que aconteceu, confere e confirma. O app organiza o resto. Reúne o que antes eram dois projetos, Growly e Mahlzy.',
         points: [
           'Refeição por voz ou foto, com estimativa de calorias, e meta que acompanha o treino.',
           'Agenda que se refaz quando o dia muda, sem tirar tempo do sono.',
@@ -234,7 +234,7 @@ const en: typeof pt = {
         n: '01',
         name: 'Allzy',
         kind: 'PERSONAL APP FOR IPHONE',
-        d: 'Body, routine, English, money and devotional in a single app. You say or photograph what happened, check it and confirm. The app organizes the rest. It brings together two earlier projects, Growly and Mahlzy.',
+        d: 'Body, routine, English, money, devotional and news in a single app. You say or photograph what happened, check it and confirm. The app organizes the rest. It brings together two earlier projects, Growly and Mahlzy.',
         points: [
           'Meals by voice or photo, with estimated calories, and a target that follows your workout.',
           'A schedule that rebuilds itself when the day changes, without cutting into sleep.',

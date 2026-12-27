@@ -4,7 +4,7 @@ import type { Lang } from '../content'
    não dizer que está disponível para baixar, não prometer resultado,
    estimativa aparece como estimativa, e deixar claro o que vai para o Claude. */
 
-export type AreaId = 'hoje' | 'corpo' | 'rotina' | 'ingles' | 'financas' | 'devocional'
+export type AreaId = 'hoje' | 'corpo' | 'rotina' | 'ingles' | 'financas' | 'devocional' | 'noticias'
 
 export const COLORS: Record<AreaId, string> = {
   hoje: '#C6FF3D',
@@ -13,6 +13,7 @@ export const COLORS: Record<AreaId, string> = {
   ingles: '#22D3EE',
   financas: '#FF6FB5',
   devocional: '#FFE3A3',
+  noticias: '#5B9BFF',
 }
 
 export interface Area {
@@ -30,14 +31,14 @@ export interface Phrase {
 const pt = {
   meta: {
     title: 'Allzy — App que organiza o seu dia inteiro | KochX',
-    description: 'Allzy é um app para iPhone que reúne dieta, treino, rotina, inglês, finanças e devocional. Você conta por voz e ele organiza. Em fase de testes, pela KochX.',
+    description: 'Allzy é um app para iPhone que reúne dieta, treino, rotina, inglês, finanças, devocional e notícias. Você conta por voz, ele organiza. Em testes, pela KochX.',
   },
   back: 'KochX',
   backLabel: 'Voltar ao site da KochX',
   status: 'Em fase de testes',
   hero: {
     title: ['Seu dia,', 'montado.'],
-    sub: 'Corpo, rotina, inglês, dinheiro e devocional em um app só. Você conta o que aconteceu. O Allzy organiza.',
+    sub: 'Corpo, rotina, inglês, dinheiro, devocional e notícias em um app só. Você conta o que aconteceu. O Allzy organiza.',
     cta: 'Quero acompanhar',
     more: 'Ver como funciona',
     replay: 'Repetir abertura',
@@ -60,11 +61,11 @@ const pt = {
       { t: 'Confira.', d: 'O app mostra o que entendeu e marca o que é estimativa.', alt: 'Tela Entendi assim, com a refeição separada por alimento' },
       { t: 'Siga o dia.', d: 'O Hoje já aparece com as metas atualizadas.', alt: 'Tela Hoje com a próxima tarefa e as metas' },
     ],
-    note: 'Nas telas desta página, pessoa e valores são de demonstração.',
+    note: 'Nas telas desta página, pessoa e valores são de demonstração. As cotações de Notícias são reais, consultadas em 27/12/2026.',
   },
   phrases: {
-    title: 'Uma frase. Cinco áreas.',
-    sub: 'Escolha uma frase e veja onde ela chega.',
+    title: 'Conte o que aconteceu.',
+    sub: 'Escolha uma frase e veja onde o Allzy registra.',
     list: [
       {
         say: 'Almocei arroz, feijão e 150 gramas de frango grelhado. No treino fiz supino reto, 3 séries de 10 com 60 quilos.',
@@ -90,7 +91,7 @@ const pt = {
     note: 'Demonstração com valores fictícios.',
   },
   areas: {
-    title: 'Cinco áreas e um painel.',
+    title: 'Seis áreas e um painel.',
     list: [
       { id: 'hoje', name: 'Hoje', title: 'Como está o dia e o que vem agora.', points: ['O estado do dia em uma frase, com o motivo.', 'Um quadrado por tarefa, na cor da área.', 'Feito, Adiar ou Pular. Ao pular, o app pergunta o motivo e oferece uma versão menor.'], alt: 'Tela Hoje: No ritmo, 3 de 10 tarefas feitas' },
       { id: 'corpo', name: 'Corpo', title: 'Treinou? A meta de hoje já mudou.', points: ['Refeição por voz ou foto, com estimativa de calorias e macros por alimento.', 'Concluiu a série, o descanso começa sozinho. No fim, só vibra.', 'Corpo em 3D montado pelas medidas da fita, para comparar com o início.'], alt: 'Tela Corpo com a figura em 3D e as medidas' },
@@ -98,6 +99,7 @@ const pt = {
       { id: 'ingles', name: 'Inglês', title: 'Dez minutos ainda contam.', points: ['Teste de nível e um plano por dia, no tempo que o dia tem.', 'Conversa por voz: entrevista, reunião, aluguel, banco, imigração.', 'No fim, até cinco correções, com um jeito mais natural de dizer cada uma.'], alt: 'Tela Inglês com o plano de hoje dividido em minutos' },
       { id: 'financas', name: 'Finanças', title: 'Cabe no mês? Pergunte antes.', points: ['Salário contra contas fixas, cartões e parcelas, com a sobra do mês.', 'Três respostas: cabe, aperta ou não cabe, e a partir de quando caberia.', 'A conta é feita pelo app. Não há ligação com bancos.'], alt: 'Simulação de compra de um celular em 10 vezes, com a sobra de cada mês' },
       { id: 'devocional', name: 'Devocional', title: 'Termine o dia com a Palavra.', points: ['Quinze minutos em seis passos: Preparar, Ler, Entender, Refletir, Orar e Viver.', '56 lições em 8 trilhas, com lições próprias para datas como Natal e Páscoa.', 'Bíblia Livre completa no aparelho, com busca e leitura em voz alta.'], alt: 'Primeiro passo do devocional de Natal' },
+      { id: 'noticias', name: 'Notícias', title: 'Seus assuntos, em uma tela.', points: ['Cinco seções: Mercado, Esporte, Brasil, Mundo e Exterior. Assuntos à sua escolha viram filtros.', 'Dólar, bolsa, Bitcoin, Selic e inflação, com gráfico de 30 dias nas cotações. Para acompanhar, não é recomendação de investimento.', 'O app mostra a manchete, com o nome do veículo, e abre o site original.'], alt: 'Tela Notícias com a cotação do dólar e o gráfico de 30 dias' },
     ] as Area[],
   },
   outside: {
@@ -112,19 +114,21 @@ const pt = {
     items: [
       { k: 'No aparelho', v: 'Os registros ficam no iPhone, sem cadastro e sem servidor da KochX. O backup é um arquivo que você guarda.' },
       { k: 'Vai para o Claude', v: 'Quando você fala ou envia uma foto, o pedido e os dados necessários para entendê-lo vão para a API do Claude, da Anthropic.' },
+      { k: 'Vai para o Google Notícias', v: 'Só o assunto que você escolher acompanhar, para buscar as manchetes.' },
       { k: 'Nunca é enviado', v: 'Orações e anotações do devocional.' },
     ],
     notTitle: 'O que o Allzy não faz',
-    not: ['Não substitui nutricionista nem personal.', 'Não acerta calorias por foto: estima.', 'Não avalia pronúncia.', 'Não se conecta ao seu banco.'],
+    not: ['Não substitui nutricionista nem personal.', 'Não acerta calorias por foto: estima.', 'Não avalia pronúncia.', 'Não se conecta ao seu banco.', 'Não avisa quando sai uma notícia: a busca acontece ao abrir a aba.'],
   },
   faq: {
     title: 'Perguntas sobre o Allzy',
     items: [
-      { q: 'O que é o Allzy?', a: 'O Allzy é um app pessoal para iPhone que organiza o dia inteiro: dieta, treino, rotina, inglês, finanças e devocional em um lugar só, com registro por voz, foto ou toque. É um produto da KochX Technologies, de Rolante-RS.' },
+      { q: 'O que é o Allzy?', a: 'O Allzy é um app pessoal para iPhone que organiza o dia inteiro: dieta, treino, rotina, inglês, finanças, devocional e notícias em um lugar só, com registro por voz, foto ou toque. É um produto da KochX Technologies, de Rolante-RS.' },
       { q: 'Já posso baixar?', a: 'Ainda não. O Allzy está em fase de testes e não está na App Store.' },
       { q: 'Vai ter para Android?', a: 'Hoje ele existe só para iPhone, com iOS 26.1 ou mais novo. Usa recursos próprios do aparelho, como a barra do topo e o alarme do sistema.' },
       { q: 'Quanto custa?', a: 'O preço ainda não foi definido.' },
-      { q: 'Funciona sem internet?', a: 'Quase tudo. Só interpretar fala ou foto e conversar com o Claude precisam dela.' },
+      { q: 'Funciona sem internet?', a: 'Quase tudo. Só precisam dela interpretar fala ou foto, conversar com o Claude e buscar notícias novas.' },
+      { q: 'De onde vêm as notícias?', a: 'De veículos e órgãos públicos, como Agência Brasil, G1, BBC, ge, Câmara e Senado, e da busca do Google Notícias. As taxas vêm do Banco Central. As cotações podem atrasar.' },
       { q: 'Qual Bíblia ele usa?', a: 'A Bíblia Livre, completa e sem internet. As explicações das lições foram escritas com ajuda de IA e não passaram por revisão pastoral.' },
     ],
   },
@@ -137,20 +141,20 @@ const pt = {
     kochxCta: 'Fale com a KochX',
   },
   credits:
-    'Bíblia Livre, © 2018 Diego Santos, Mario Sérgio e Marco Teles. Licença Creative Commons Atribuição 3.0 Brasil. Claude é marca da Anthropic. iPhone e Dynamic Island são marcas da Apple.',
+    'Bíblia Livre, © 2018 Diego Santos, Mario Sérgio e Marco Teles. Licença Creative Commons Atribuição 3.0 Brasil. Claude é marca da Anthropic. Google Notícias é marca do Google. iPhone e Dynamic Island são marcas da Apple.',
 }
 
 const en: typeof pt = {
   meta: {
     title: 'Allzy — The app that organizes your whole day | KochX',
-    description: 'Allzy is an iPhone app that brings together diet, workouts, routine, English, money and devotional. Say it and it organizes. In testing, by KochX.',
+    description: 'Allzy is an iPhone app that brings together diet, workouts, routine, English, money, devotional and news. Say it and it organizes. In testing, by KochX.',
   },
   back: 'KochX',
   backLabel: 'Back to the KochX site',
   status: 'In testing',
   hero: {
     title: ['Your day,', 'assembled.'],
-    sub: 'Body, routine, English, money and devotional in a single app. You say what happened. Allzy organizes it.',
+    sub: 'Body, routine, English, money, devotional and news in a single app. You say what happened. Allzy organizes it.',
     cta: 'Keep me posted',
     more: 'See how it works',
     replay: 'Replay opening',
@@ -173,11 +177,11 @@ const en: typeof pt = {
       { t: 'Check it.', d: 'The app shows what it understood and marks what is an estimate.', alt: 'Review screen with the meal broken down by food' },
       { t: 'Carry on.', d: 'Today is already there with your targets updated.', alt: 'Today screen with the next task and targets' },
     ],
-    note: 'The app is in Portuguese. The person and figures on these screens are for demonstration.',
+    note: 'The app is in Portuguese. The person and figures on these screens are for demonstration. The quotes in News are real, checked on December 27, 2026.',
   },
   phrases: {
-    title: 'One sentence. Five areas.',
-    sub: 'Pick a sentence and see where it lands.',
+    title: 'Say what happened.',
+    sub: 'Pick a sentence and see where Allzy logs it.',
     list: [
       {
         say: 'I had rice, beans and 150 grams of grilled chicken for lunch. At the gym I did bench press, 3 sets of 10 with 60 kilos.',
@@ -203,7 +207,7 @@ const en: typeof pt = {
     note: 'Demonstration with made-up figures.',
   },
   areas: {
-    title: 'Five areas and one panel.',
+    title: 'Six areas and one panel.',
     list: [
       { id: 'hoje', name: 'Today', title: 'How the day is going and what comes next.', points: ['The state of the day in one sentence, with the reason.', 'One square per task, in the color of its area.', 'Done, Postpone or Skip. When you skip, the app asks why and offers a smaller version.'], alt: 'Today screen: on track, 3 of 10 tasks done' },
       { id: 'corpo', name: 'Body', title: 'Worked out? Today’s target already changed.', points: ['Meals by voice or photo, with estimated calories and macros per food.', 'Finish a set and the rest timer starts by itself. At the end, it only vibrates.', 'A 3D body built from tape measurements, to compare with day one.'], alt: 'Body screen with the 3D figure and measurements' },
@@ -211,6 +215,7 @@ const en: typeof pt = {
       { id: 'ingles', name: 'English', title: 'Ten minutes still count.', points: ['A placement test and one plan per day, in the time the day has.', 'Voice conversations: interview, meeting, rent, bank, immigration.', 'At the end, up to five corrections, each with a more natural way to say it.'], alt: 'English screen with today’s plan split into minutes' },
       { id: 'financas', name: 'Money', title: 'Does it fit? Ask before you buy.', points: ['Salary against bills, cards and installments, with what is left each month.', 'Three answers: it fits, it’s tight or it doesn’t fit, and when it would.', 'The app does the math. There is no connection to banks.'], alt: 'Simulation of a phone bought in 10 installments, with what is left each month' },
       { id: 'devocional', name: 'Devotional', title: 'End the day with the Word.', points: ['Fifteen minutes in six steps: Prepare, Read, Understand, Reflect, Pray and Live.', '56 lessons in 8 tracks, with lessons for dates such as Christmas and Easter.', 'The complete Bíblia Livre on the device, with search and read-aloud.'], alt: 'First step of the Christmas devotional' },
+      { id: 'noticias', name: 'News', title: 'Your topics, on one screen.', points: ['Five sections: Markets, Sports, Brazil, World and Abroad. Topics you choose become filters.', 'Dollar, stocks, Bitcoin, Brazil’s Selic rate and inflation, with 30-day charts for quotes. To keep up, not investment advice.', 'The app shows the headline with the outlet’s name and opens the original site.'], alt: 'News screen with the dollar rate and a 30-day chart' },
     ],
   },
   outside: {
@@ -225,19 +230,21 @@ const en: typeof pt = {
     items: [
       { k: 'On the device', v: 'Records stay on the iPhone, with no sign-up and no KochX server. The backup is a file you keep.' },
       { k: 'Goes to Claude', v: 'When you speak or send a photo, the request and the data needed to understand it go to Anthropic’s Claude API.' },
+      { k: 'Goes to Google News', v: 'Only the topic you choose to follow, to look up headlines.' },
       { k: 'Never sent', v: 'Prayers and notes from the devotional.' },
     ],
     notTitle: 'What Allzy does not do',
-    not: ['It does not replace a nutritionist or trainer.', 'It does not nail calories from a photo: it estimates.', 'It does not grade pronunciation.', 'It does not connect to your bank.'],
+    not: ['It does not replace a nutritionist or trainer.', 'It does not nail calories from a photo: it estimates.', 'It does not grade pronunciation.', 'It does not connect to your bank.', 'It does not alert you to breaking news: it searches when you open the tab.'],
   },
   faq: {
     title: 'Questions about Allzy',
     items: [
-      { q: 'What is Allzy?', a: 'Allzy is a personal iPhone app that organizes your whole day: diet, workouts, routine, English, money and devotional in one place, logged by voice, photo or touch. It is made by KochX Technologies, from Rolante, Brazil.' },
+      { q: 'What is Allzy?', a: 'Allzy is a personal iPhone app that organizes your whole day: diet, workouts, routine, English, money, devotional and news in one place, logged by voice, photo or touch. It is made by KochX Technologies, from Rolante, Brazil.' },
       { q: 'Can I download it?', a: 'Not yet. Allzy is in testing and is not on the App Store.' },
       { q: 'Will there be an Android version?', a: 'Today it exists only for iPhone, on iOS 26.1 or later. It uses features of the device, such as the top bar and the system alarm.' },
       { q: 'How much does it cost?', a: 'The price has not been set yet.' },
-      { q: 'Does it work offline?', a: 'Almost all of it. Only interpreting speech or photos and talking to Claude need a connection.' },
+      { q: 'Does it work offline?', a: 'Almost all of it. Only interpreting speech or photos, talking to Claude and fetching fresh news need a connection.' },
+      { q: 'Where does the news come from?', a: 'From outlets and public bodies such as Agência Brasil, G1, BBC, ge and Brazil’s Congress, and from Google News search. Rates come from Brazil’s Central Bank. Quotes may be delayed.' },
       { q: 'Which Bible does it use?', a: 'Bíblia Livre, in Portuguese, complete and offline. The lesson explanations were written with the help of AI and have not had pastoral review.' },
     ],
   },
@@ -250,7 +257,7 @@ const en: typeof pt = {
     kochxCta: 'Talk to KochX',
   },
   credits:
-    'Bíblia Livre, © 2018 Diego Santos, Mario Sérgio and Marco Teles. Creative Commons Attribution 3.0 Brazil license. Claude is a trademark of Anthropic. iPhone and Dynamic Island are trademarks of Apple.',
+    'Bíblia Livre, © 2018 Diego Santos, Mario Sérgio and Marco Teles. Creative Commons Attribution 3.0 Brazil license. Claude is a trademark of Anthropic. Google News is a trademark of Google. iPhone and Dynamic Island are trademarks of Apple.',
 }
 
 export const allzy: Record<Lang, typeof pt> = { pt, en }

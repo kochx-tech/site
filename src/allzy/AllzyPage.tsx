@@ -16,15 +16,17 @@ import simulacao from './img/simulacao.webp'
 import devocional from './img/devocional.webp'
 import barra from './img/barra.webp'
 import widget from './img/widget.webp'
+import noticias from './img/noticias.webp'
 import iHoje from './img/i-hoje.webp'
 import iCorpo from './img/i-corpo.webp'
 import iRotina from './img/i-rotina.webp'
 import iIngles from './img/i-ingles.webp'
 import iFinancas from './img/i-financas.webp'
 import iDevocional from './img/i-devocional.webp'
+import iNoticias from './img/i-noticias.webp'
 
-const SCREEN: Record<AreaId, string> = { hoje, corpo: corpo3d, rotina: agenda, ingles, financas: simulacao, devocional }
-const ART: Record<AreaId, string> = { hoje: iHoje, corpo: iCorpo, rotina: iRotina, ingles: iIngles, financas: iFinancas, devocional: iDevocional }
+const SCREEN: Record<AreaId, string> = { hoje, corpo: corpo3d, rotina: agenda, ingles, financas: simulacao, devocional, noticias }
+const ART: Record<AreaId, string> = { hoje: iHoje, corpo: iCorpo, rotina: iRotina, ingles: iIngles, financas: iFinancas, devocional: iDevocional, noticias: iNoticias }
 const STEPS = [falar, entendi, hoje2]
 const OUTSIDE = [barra, widget]
 const MAIL = 'contato@kochx.com.br'

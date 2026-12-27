@@ -97,7 +97,7 @@
 .az-out figcaption p { color: #d6d6d1; line-height: 1.5; margin-top: 6px; max-width: 46ch; }
 
 /* dados, limites e perguntas */
-.az-data { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; border-top: 1px solid #0b0b0a; padding-top: 28px; }
+.az-data { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; border-top: 1px solid #0b0b0a; padding-top: 28px; }
 .az-data dt { font-weight: 700; font-size: 21px; letter-spacing: -0.02em; margin-bottom: 8px; }
 .az-data dd { color: #55554f; line-height: 1.5; }
 .az-two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(48px, 7vw, 112px); margin-top: clamp(64px, 8vw, 112px); }
