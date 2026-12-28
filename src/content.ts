@@ -110,7 +110,7 @@ const pt = {
         d: 'Delivery para mercados, padarias, sorveterias e outros comércios, com controle de estoque dentro do app e custo previsível para o estabelecimento.',
         points: [
           'Estoque integrado: o app inativa um produto ou lanche quando falta ingrediente.',
-          'Entrega do seu jeito: entregadores gerais ou frota própria, com assalariados ou freelancers.',
+          'Entrega do seu jeito: frota própria, frota aberta ou as duas, com assalariados ou freelancers.',
           'Sem comissão por venda ou entrega. Taxa de ativação por funcionalidade e mensalidade, com o plano montado pela loja.',
           'Rastreio do entregador em tempo real no mapa, para o cliente não ficar sem saber onde está o pedido.',
           'Atendimento por IA no WhatsApp: gera pedidos e responde dúvidas.',
@@ -263,7 +263,7 @@ const en: typeof pt = {
         d: 'Delivery for supermarkets, bakeries, ice cream shops and other local businesses, with stock control built into the app and predictable costs for the store.',
         points: [
           'Integrated stock: the app deactivates a product or dish when an ingredient runs out.',
-          'Delivery your way: general couriers or your own fleet, salaried or freelance.',
+          'Delivery your way: your own fleet, the open fleet or both, with salaried or freelance couriers.',
           'No commission on sales or deliveries. An activation fee per feature plus a monthly fee, with the plan built by the store.',
           'Live courier tracking on a map, so customers are never left wondering where the order is.',
           'AI support on WhatsApp: creates orders and answers questions.',
