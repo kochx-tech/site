@@ -22,6 +22,8 @@ export interface Area {
   title: string
   points: string[]
   alt: string
+  /** Segunda tela da mesma área. */
+  screen?: 'carteira'
 }
 export interface Phrase {
   say: string
@@ -51,6 +53,7 @@ const pt = {
       { from: 'corpo', a: 'Treinou?', to: 'corpo', b: 'A meta de comida acompanha.' },
       { from: 'rotina', a: 'Surgiu um compromisso?', to: 'ingles', b: 'O inglês muda de horário.' },
       { from: 'financas', a: 'Vai comprar?', to: 'financas', b: 'O app olha os próximos meses.' },
+      { from: 'financas', a: 'Investiu?', to: 'financas', b: 'A sobra do mês já desconta.' },
     ] as { from: AreaId; a: string; to: AreaId; b: string }[],
   },
   how: {
@@ -94,10 +97,11 @@ const pt = {
     title: 'Seis áreas e um painel.',
     list: [
       { id: 'hoje', name: 'Hoje', title: 'Como está o dia e o que vem agora.', points: ['O estado do dia em uma frase, com o motivo.', 'Um quadrado por tarefa, na cor da área.', 'Feito, Adiar ou Pular. Ao pular, o app pergunta o motivo e oferece uma versão menor.'], alt: 'Tela Hoje: No ritmo, 3 de 10 tarefas feitas' },
-      { id: 'corpo', name: 'Corpo', title: 'Treinou? A meta de hoje já mudou.', points: ['Refeição por voz ou foto, com estimativa de calorias e macros por alimento.', 'Concluiu a série, o descanso começa sozinho. No fim, só vibra.', 'Corpo em 3D montado pelas medidas da fita, para comparar com o início.'], alt: 'Tela Corpo com a figura em 3D e as medidas' },
+      { id: 'corpo', name: 'Corpo', title: 'Treinou? A meta de hoje já mudou.', points: ['Refeição por voz, foto ou busca em uma lista de 409 alimentos, com calorias e macros.', 'Concluiu a série, o descanso começa sozinho. No fim, só vibra.', 'Corpo em 3D montado pelas medidas da fita, para comparar com o início.'], alt: 'Tela Corpo com a figura em 3D e as medidas' },
       { id: 'rotina', name: 'Rotina', title: 'O dia mudou. A agenda também.', points: ['Trabalho e compromissos ficam fixos. O resto se encaixa em volta.', 'O sono é protegido. Se não couber, o app avisa em vez de empilhar.', 'O despertador toca no silencioso e pede uma frase digitada para desligar de vez.'], alt: 'Tela Agenda com o dia inteiro em lista' },
-      { id: 'ingles', name: 'Inglês', title: 'Dez minutos ainda contam.', points: ['Teste de nível e um plano por dia, no tempo que o dia tem.', 'Conversa por voz: entrevista, reunião, aluguel, banco, imigração.', 'No fim, até cinco correções, com um jeito mais natural de dizer cada uma.'], alt: 'Tela Inglês com o plano de hoje dividido em minutos' },
+      { id: 'ingles', name: 'Inglês', title: 'Dez minutos ainda contam.', points: ['Teste de nível e um plano por dia, no tempo que o dia tem.', 'Conversa por voz: entrevista, reunião, aluguel, banco, imigração.', 'Cada erro vem com o porquê e volta dias depois, em outra frase.'], alt: 'Tela Inglês com o plano de hoje dividido em minutos' },
       { id: 'financas', name: 'Finanças', title: 'Cabe no mês? Pergunte antes.', points: ['Salário contra contas fixas, cartões e parcelas, com a sobra do mês.', 'Três respostas: cabe, aperta ou não cabe, e a partir de quando caberia.', 'A conta é feita pelo app. Não há ligação com bancos.'], alt: 'Simulação de compra de um celular em 10 vezes, com a sobra de cada mês' },
+      { id: 'financas', name: 'Finanças, investimentos', title: 'Seu dinheiro já trabalha por você?', points: ['CDB, Tesouro, ações, fundos, bitcoin e dólar em uma carteira, com a evolução e o rendimento estimado.', 'Registrou um investimento, o orçamento do mês acompanha. Uma vez só.', 'O app estima quanto falta para o rendimento pagar o seu custo de vida.', 'A parcela anual do saque-aniversário do FGTS entra como receita prevista.'], alt: 'Tela Investimentos com o valor estimado e o gráfico de evolução', screen: 'carteira' },
       { id: 'devocional', name: 'Devocional', title: 'Termine o dia com a Palavra.', points: ['Quinze minutos em seis passos: Preparar, Ler, Entender, Refletir, Orar e Viver.', '56 lições em 8 trilhas, com lições próprias para datas como Natal e Páscoa.', 'Bíblia Livre completa no aparelho, com busca e leitura em voz alta.'], alt: 'Primeiro passo do devocional de Natal' },
       { id: 'noticias', name: 'Notícias', title: 'Seus assuntos, em uma tela.', points: ['Cinco seções: Mercado, Esporte, Brasil, Mundo e Exterior. Assuntos à sua escolha viram filtros.', 'Dólar, bolsa, Bitcoin, Selic e inflação, com gráfico de 30 dias nas cotações. Para acompanhar, não é recomendação de investimento.', 'O app mostra a manchete, com o nome do veículo, e abre o site original.'], alt: 'Tela Notícias com a cotação do dólar e o gráfico de 30 dias' },
     ] as Area[],
@@ -115,10 +119,11 @@ const pt = {
       { k: 'No aparelho', v: 'Os registros ficam no iPhone, sem cadastro e sem servidor da KochX. O backup é um arquivo que você guarda.' },
       { k: 'Vai para o Claude', v: 'Quando você fala ou envia uma foto, o pedido e os dados necessários para entendê-lo vão para a API do Claude, da Anthropic.' },
       { k: 'Vai para o Google Notícias', v: 'Só o assunto que você escolher acompanhar, para buscar as manchetes.' },
+      { k: 'Vai para o Yahoo Finance', v: 'Só o código do ativo, como o de uma ação, para buscar o preço. Nunca quanto você tem.' },
       { k: 'Nunca é enviado', v: 'Orações e anotações do devocional.' },
     ],
     notTitle: 'O que o Allzy não faz',
-    not: ['Não substitui nutricionista nem personal.', 'Não acerta calorias por foto: estima.', 'Não avalia pronúncia.', 'Não se conecta ao seu banco.', 'Não avisa quando sai uma notícia: a busca acontece ao abrir a aba.'],
+    not: ['Não substitui nutricionista nem personal.', 'Não acerta calorias por foto: estima.', 'Não avalia pronúncia.', 'Não se conecta ao seu banco.', 'Não recomenda investimentos nem compra ou vende por você.', 'Não avisa quando sai uma notícia: a busca acontece ao abrir a aba.'],
   },
   faq: {
     title: 'Perguntas sobre o Allzy',
@@ -127,8 +132,9 @@ const pt = {
       { q: 'Já posso baixar?', a: 'Ainda não. O Allzy está em fase de testes e não está na App Store.' },
       { q: 'Vai ter para Android?', a: 'Hoje ele existe só para iPhone, com iOS 26.1 ou mais novo. Usa recursos próprios do aparelho, como a barra do topo e o alarme do sistema.' },
       { q: 'Quanto custa?', a: 'O preço ainda não foi definido.' },
-      { q: 'Funciona sem internet?', a: 'Quase tudo. Só precisam dela interpretar fala ou foto, conversar com o Claude e buscar notícias novas.' },
+      { q: 'Funciona sem internet?', a: 'Quase tudo. Só precisam dela interpretar fala ou foto, conversar com o Claude e buscar notícias, taxas e preços novos.' },
       { q: 'De onde vêm as notícias?', a: 'De veículos e órgãos públicos, como Agência Brasil, G1, BBC, ge, Câmara e Senado, e da busca do Google Notícias. As taxas vêm do Banco Central. As cotações podem atrasar.' },
+      { q: 'O rendimento dos investimentos é exato?', a: 'Não. É uma estimativa, feita com as taxas do Banco Central e os preços do Yahoo Finance. Você pode corrigir com o valor que aparece no banco.' },
       { q: 'Qual Bíblia ele usa?', a: 'A Bíblia Livre, completa e sem internet. As explicações das lições foram escritas com ajuda de IA e não passaram por revisão pastoral.' },
     ],
   },
@@ -167,6 +173,7 @@ const en: typeof pt = {
       { from: 'corpo', a: 'Worked out?', to: 'corpo', b: 'Your food target follows.' },
       { from: 'rotina', a: 'Something came up?', to: 'ingles', b: 'English moves to another time.' },
       { from: 'financas', a: 'About to buy?', to: 'financas', b: 'The app looks at the months ahead.' },
+      { from: 'financas', a: 'Invested?', to: 'financas', b: 'This month’s balance already reflects it.' },
     ],
   },
   how: {
@@ -210,10 +217,11 @@ const en: typeof pt = {
     title: 'Six areas and one panel.',
     list: [
       { id: 'hoje', name: 'Today', title: 'How the day is going and what comes next.', points: ['The state of the day in one sentence, with the reason.', 'One square per task, in the color of its area.', 'Done, Postpone or Skip. When you skip, the app asks why and offers a smaller version.'], alt: 'Today screen: on track, 3 of 10 tasks done' },
-      { id: 'corpo', name: 'Body', title: 'Worked out? Today’s target already changed.', points: ['Meals by voice or photo, with estimated calories and macros per food.', 'Finish a set and the rest timer starts by itself. At the end, it only vibrates.', 'A 3D body built from tape measurements, to compare with day one.'], alt: 'Body screen with the 3D figure and measurements' },
+      { id: 'corpo', name: 'Body', title: 'Worked out? Today’s target already changed.', points: ['Meals by voice, photo or search in a list of 409 foods, with calories and macros.', 'Finish a set and the rest timer starts by itself. At the end, it only vibrates.', 'A 3D body built from tape measurements, to compare with day one.'], alt: 'Body screen with the 3D figure and measurements' },
       { id: 'rotina', name: 'Routine', title: 'The day changed. So did the schedule.', points: ['Work and appointments stay fixed. The rest fits around them.', 'Sleep is protected. If something does not fit, the app says so instead of piling up.', 'The alarm rings in silent mode and asks for a typed sentence to turn off for good.'], alt: 'Schedule screen with the whole day as a list' },
-      { id: 'ingles', name: 'English', title: 'Ten minutes still count.', points: ['A placement test and one plan per day, in the time the day has.', 'Voice conversations: interview, meeting, rent, bank, immigration.', 'At the end, up to five corrections, each with a more natural way to say it.'], alt: 'English screen with today’s plan split into minutes' },
+      { id: 'ingles', name: 'English', title: 'Ten minutes still count.', points: ['A placement test and one plan per day, in the time the day has.', 'Voice conversations: interview, meeting, rent, bank, immigration.', 'Every mistake comes with the reason and returns days later, in another sentence.'], alt: 'English screen with today’s plan split into minutes' },
       { id: 'financas', name: 'Money', title: 'Does it fit? Ask before you buy.', points: ['Salary against bills, cards and installments, with what is left each month.', 'Three answers: it fits, it’s tight or it doesn’t fit, and when it would.', 'The app does the math. There is no connection to banks.'], alt: 'Simulation of a phone bought in 10 installments, with what is left each month' },
+      { id: 'financas', name: 'Money, investments', title: 'Is your money working for you yet?', points: ['Bank deposits, government bonds, stocks, funds, bitcoin and dollars in one portfolio, with its history and estimated return.', 'Log an investment and the monthly budget follows. Just once.', 'The app estimates how far you are from returns covering your cost of living.', 'The yearly birthday withdrawal from FGTS, Brazil’s severance fund, comes in as expected income.'], alt: 'Investments screen with the estimated value and the history chart', screen: 'carteira' },
       { id: 'devocional', name: 'Devotional', title: 'End the day with the Word.', points: ['Fifteen minutes in six steps: Prepare, Read, Understand, Reflect, Pray and Live.', '56 lessons in 8 tracks, with lessons for dates such as Christmas and Easter.', 'The complete Bíblia Livre on the device, with search and read-aloud.'], alt: 'First step of the Christmas devotional' },
       { id: 'noticias', name: 'News', title: 'Your topics, on one screen.', points: ['Five sections: Markets, Sports, Brazil, World and Abroad. Topics you choose become filters.', 'Dollar, stocks, Bitcoin, Brazil’s Selic rate and inflation, with 30-day charts for quotes. To keep up, not investment advice.', 'The app shows the headline with the outlet’s name and opens the original site.'], alt: 'News screen with the dollar rate and a 30-day chart' },
     ],
@@ -231,10 +239,11 @@ const en: typeof pt = {
       { k: 'On the device', v: 'Records stay on the iPhone, with no sign-up and no KochX server. The backup is a file you keep.' },
       { k: 'Goes to Claude', v: 'When you speak or send a photo, the request and the data needed to understand it go to Anthropic’s Claude API.' },
       { k: 'Goes to Google News', v: 'Only the topic you choose to follow, to look up headlines.' },
+      { k: 'Goes to Yahoo Finance', v: 'Only the asset code, such as a stock ticker, to look up its price. Never how much you own.' },
       { k: 'Never sent', v: 'Prayers and notes from the devotional.' },
     ],
     notTitle: 'What Allzy does not do',
-    not: ['It does not replace a nutritionist or trainer.', 'It does not nail calories from a photo: it estimates.', 'It does not grade pronunciation.', 'It does not connect to your bank.', 'It does not alert you to breaking news: it searches when you open the tab.'],
+    not: ['It does not replace a nutritionist or trainer.', 'It does not nail calories from a photo: it estimates.', 'It does not grade pronunciation.', 'It does not connect to your bank.', 'It does not recommend investments, or buy or sell for you.', 'It does not alert you to breaking news: it searches when you open the tab.'],
   },
   faq: {
     title: 'Questions about Allzy',
@@ -243,8 +252,9 @@ const en: typeof pt = {
       { q: 'Can I download it?', a: 'Not yet. Allzy is in testing and is not on the App Store.' },
       { q: 'Will there be an Android version?', a: 'Today it exists only for iPhone, on iOS 26.1 or later. It uses features of the device, such as the top bar and the system alarm.' },
       { q: 'How much does it cost?', a: 'The price has not been set yet.' },
-      { q: 'Does it work offline?', a: 'Almost all of it. Only interpreting speech or photos, talking to Claude and fetching fresh news need a connection.' },
+      { q: 'Does it work offline?', a: 'Almost all of it. Only interpreting speech or photos, talking to Claude and fetching fresh news, rates and prices need a connection.' },
       { q: 'Where does the news come from?', a: 'From outlets and public bodies such as Agência Brasil, G1, BBC, ge and Brazil’s Congress, and from Google News search. Rates come from Brazil’s Central Bank. Quotes may be delayed.' },
+      { q: 'Are investment returns exact?', a: 'No. They are estimates, based on rates from Brazil’s Central Bank and prices from Yahoo Finance. You can correct them with the amount your bank shows.' },
       { q: 'Which Bible does it use?', a: 'Bíblia Livre, in Portuguese, complete and offline. The lesson explanations were written with the help of AI and have not had pastoral review.' },
     ],
   },

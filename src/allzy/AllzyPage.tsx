@@ -13,6 +13,7 @@ import corpo3d from './img/corpo3d.webp'
 import agenda from './img/agenda.webp'
 import ingles from './img/ingles.webp'
 import simulacao from './img/simulacao.webp'
+import carteira from './img/carteira.webp'
 import devocional from './img/devocional.webp'
 import barra from './img/barra.webp'
 import widget from './img/widget.webp'
@@ -42,7 +43,7 @@ export function AllzyPage() {
   const t = allzy[lang]
   const [pick, setPick] = useState(0)
   const mail = `mailto:${MAIL}?subject=${encodeURIComponent(t.end.subject)}`
-  const names = Object.fromEntries(t.areas.list.map((a) => [a.id, a.name])) as Record<AreaId, string>
+  const names = Object.fromEntries(t.areas.list.filter((a) => !a.screen).map((a) => [a.id, a.name])) as Record<AreaId, string>
   const phrase = t.phrases.list[pick]
   const lit = new Set(phrase.out.map((o) => o.area))
 
@@ -155,14 +156,14 @@ export function AllzyPage() {
           <div className="container">
             <Reveal className="az-head"><h2>{t.areas.title}</h2></Reveal>
             {t.areas.list.map((a) => (
-              <article className="az-area" key={a.id} style={tint(a.id)}>
+              <article className="az-area" key={a.name} style={tint(a.id)}>
                 <div className="az-area-txt">
                   <p className="az-tag">&gt;_ {a.name}</p>
                   <h3>{a.title}</h3>
                   <ul>{a.points.map((p) => <li key={p}>{p}</li>)}</ul>
                 </div>
                 <img className="az-art" src={ART[a.id]} alt="" loading="lazy" decoding="async" />
-                <div className="az-area-ph"><Phone src={SCREEN[a.id]} alt={a.alt} /></div>
+                <div className="az-area-ph"><Phone src={a.screen ? carteira : SCREEN[a.id]} alt={a.alt} /></div>
               </article>
             ))}
           </div>
