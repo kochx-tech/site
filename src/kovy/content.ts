@@ -37,7 +37,7 @@ const pt = {
     before: 'Hoje',
     after: 'No Kovy',
     list: [
-      { a: 'Comissão a cada pedido. O custo muda de mês para mês.', b: 'Ativação e mensalidade fixa. Vender mais não custa mais.' },
+      { a: 'Comissão a cada pedido. O custo muda de mês para mês.', b: 'Ativação e mensalidade fixa. Vender mais não aumenta a mensalidade.' },
       { a: 'O cliente pede o que já acabou e a loja cancela.', b: 'Acabou o ingrediente, o item sai do cardápio sozinho.' },
       { a: 'Entregador próprio, freelancer e terceiros misturados.', b: 'Frota própria, frota aberta ou as duas, com repasse claro.' },
       { a: '“Cadê meu pedido?” o dia inteiro.', b: 'O cliente acompanha a entrega no mapa.' },
@@ -56,7 +56,7 @@ const pt = {
       ['Ativação', 'Taxa única'],
       ['Mensalidade', 'Fixa'],
     ],
-    note: 'Os valores serão definidos com os primeiros parceiros. Nada está sendo cobrado agora.',
+    note: 'Os valores serão definidos com os primeiros parceiros. Nada está sendo cobrado agora. No Pix e no cartão pelo app, a tarifa da operadora de pagamento é da loja.',
     cta: 'Enviar este plano para conversar',
     subject: 'Quero conversar sobre o Kovy',
     body: 'Olá! Montei este plano no site do Kovy:',
@@ -140,6 +140,7 @@ const pt = {
     items: [
       { q: 'O que é o Kovy?', a: 'O Kovy é uma plataforma de delivery para o comércio local: padarias, mercados, restaurantes, lanchonetes e lojas. Reúne pedidos, estoque, entrega, rastreio e atendimento pelo WhatsApp. É um projeto da KochX Technologies, de Rolante-RS.' },
       { q: 'O Kovy cobra comissão?', a: 'Não. O Kovy ganha só com a ativação e a mensalidade das funcionalidades que a loja escolhe. Nada sobre vendas e nada sobre entregas.' },
+      { q: 'Quem paga a tarifa do Pix e do cartão no app?', a: 'A loja. É a tarifa da operadora de pagamento e não fica com o Kovy.' },
       { q: 'O Kovy já está funcionando?', a: 'Ainda não. O protótipo está pronto e o projeto está em validação com comerciantes. O próximo passo é um piloto em Rolante.' },
       { q: 'Quanto custa?', a: 'Os valores serão definidos com os primeiros parceiros.' },
     ],
@@ -178,7 +179,7 @@ const en: typeof pt = {
     before: 'Today',
     after: 'With Kovy',
     list: [
-      { a: 'Commission on every order. The cost changes from month to month.', b: 'Activation and a fixed monthly fee. Selling more does not cost more.' },
+      { a: 'Commission on every order. The cost changes from month to month.', b: 'Activation and a fixed monthly fee. Selling more does not raise the monthly fee.' },
       { a: 'Customers order what has run out and the store cancels.', b: 'When an ingredient runs out, the item leaves the menu by itself.' },
       { a: 'In-house couriers, freelancers and third parties all mixed up.', b: 'Your own fleet, the open fleet or both, with clear payouts.' },
       { a: '“Where’s my order?” all day long.', b: 'Customers follow the delivery on the map.' },
@@ -197,7 +198,7 @@ const en: typeof pt = {
       ['Activation', 'One-time fee'],
       ['Monthly fee', 'Fixed'],
     ],
-    note: 'Prices will be set with the first partners. Nothing is being charged now.',
+    note: 'Prices will be set with the first partners. Nothing is being charged now. For Pix and card payments in the app, the store pays the payment provider’s fee.',
     cta: 'Send this plan and talk',
     subject: 'I want to talk about Kovy',
     body: 'Hi! I built this plan on the Kovy site:',
@@ -281,6 +282,7 @@ const en: typeof pt = {
     items: [
       { q: 'What is Kovy?', a: 'Kovy is a delivery platform for local businesses: bakeries, supermarkets, restaurants, snack bars and shops. It brings together orders, stock, delivery, tracking and WhatsApp service. It is a project by KochX Technologies, from Rolante, Brazil.' },
       { q: 'Does Kovy charge commission?', a: 'No. Kovy earns only from the activation and monthly fee of the features each store chooses. Nothing on sales and nothing on deliveries.' },
+      { q: 'Who pays the Pix and card fee in the app?', a: 'The store. It is the payment provider’s fee and Kovy does not keep it.' },
       { q: 'Is Kovy already running?', a: 'Not yet. The prototype is ready and the project is being validated with store owners. The next step is a pilot in Rolante.' },
       { q: 'How much does it cost?', a: 'Prices will be set with the first partners.' },
     ],
