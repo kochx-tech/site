@@ -15,6 +15,12 @@ import filmeEn from './img/filme-en.vtt?no-inline'
 const MAIL = 'contato@kochx.com.br'
 const mailto = (subject: string, body = '') => `mailto:${MAIL}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ''}`
 
+const HELP_ICON: Record<string, string> = {
+  fix: 'M12 6v7M12 17.5v.1',
+  better: 'M12 18V6M7 11l5-5 5 5',
+  idea: 'M9.5 18h5M10.5 21h3M9.5 15c0-2-2.5-3-2.5-6a5 5 0 0 1 10 0c0 3-2.5 4-2.5 6z',
+}
+
 function CityMap({ label, from, to }: { label: string; from: string; to: string }) {
   const still = prefersReducedMotion()
   return (
@@ -212,6 +218,29 @@ export function KovyPage() {
             <Reveal as="figure" className="kv-chat" delay={0.1}>
               {t.wpp.chat.map((m) => <p key={m.t} className={m.me ? 'me' : ''}>{m.t}</p>)}
               <figcaption>{t.wpp.label}</figcaption>
+            </Reveal>
+          </div>
+        </section>
+
+        <section className="kv-sec kv-night" id="suporte">
+          <div className="container kv-two">
+            <Reveal>
+              <h2>{t.help.title}</h2>
+              <p className="kv-lead">{t.help.p}</p>
+              <div className="kv-row">
+                <a className="kv-btn" href={mailto(t.help.subject)}>{t.help.cta}</a>
+                <a className="kv-btn ghost" href="https://www.instagram.com/kochx.tech" target="_blank" rel="noopener noreferrer">@kochx.tech</a>
+              </div>
+            </Reveal>
+            <Reveal as="ul" className="kv-help" delay={0.1}>
+              {t.help.list.map((h) => (
+                <li key={h.k} className={h.k}>
+                  <a href={mailto(`${t.help.subject}: ${h.t}`)}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d={HELP_ICON[h.k]} /></svg>
+                    <span><b>{h.t}</b><small>{h.d}</small></span>
+                  </a>
+                </li>
+              ))}
             </Reveal>
           </div>
         </section>

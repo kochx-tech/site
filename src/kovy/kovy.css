@@ -54,6 +54,15 @@
 .kv-film svg { width: 88px; padding: 20px; border-radius: 50%; background: var(--m); fill: var(--n); box-shadow: 0 10px 30px #160b3d66; transition: transform 0.2s; }
 .kv-film button:hover svg { transform: scale(1.07); }
 .kv-film button:focus-visible { outline: 4px solid var(--n); outline-offset: -8px; border-radius: 32px; }
+.kv-help { display: grid; gap: 16px; list-style: none; padding: 0; margin: 0; }
+.kv-help a { display: flex; align-items: center; gap: 20px; padding: 22px 24px; border-radius: 24px; background: #fff; color: var(--n); text-decoration: none; transition: transform 0.2s; }
+.kv-help a:hover { transform: translateX(6px); }
+.kv-help a:focus-visible { outline: 4px solid var(--m); outline-offset: 4px; }
+.kv-help svg { flex: none; width: 56px; padding: 14px; border-radius: 50%; background: #ffcf3f; fill: none; stroke: var(--n); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.kv-help .fix svg { background: #ff8fa3; }
+.kv-help .better svg { background: var(--m); }
+.kv-help b { display: block; font: 700 22px/1.2 'Space Grotesk', sans-serif; }
+.kv-help small { display: block; margin-top: 4px; font-size: 16px; line-height: 1.45; color: #55507a; }
 .kv-film-note { font-size: 14px; line-height: 1.5; color: var(--sl); margin-top: 28px; max-width: 48ch; }
 
 .kv-pains { margin-top: 48px; }
