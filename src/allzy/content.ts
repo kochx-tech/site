@@ -97,7 +97,7 @@ const pt = {
     title: 'Seis áreas e um painel.',
     list: [
       { id: 'hoje', name: 'Hoje', title: 'Como está o dia e o que vem agora.', points: ['O estado do dia em uma frase, com o motivo.', 'Um quadrado por tarefa, na cor da área.', 'Feito, Adiar ou Pular. Ao pular, o app pergunta o motivo e oferece uma versão menor.'], alt: 'Tela Hoje: No ritmo, 3 de 10 tarefas feitas' },
-      { id: 'corpo', name: 'Corpo', title: 'Treinou? A meta de hoje já mudou.', points: ['Refeição por voz, foto ou busca em uma lista de 409 alimentos, com calorias e macros.', 'Concluiu a série, o descanso começa sozinho. No fim, só vibra.', 'Corpo em 3D montado pelas medidas da fita, para comparar com o início.'], alt: 'Tela Corpo com a figura em 3D e as medidas' },
+      { id: 'corpo', name: 'Corpo', title: 'Treinou? A meta de hoje já mudou.', points: ['Refeição por voz, foto ou busca em uma lista de 409 alimentos, com calorias e macros.', 'Crie suas receitas e veja calorias e macros por porção.', 'Concluiu a série, o descanso começa sozinho. No fim, só vibra.', 'Corpo em 3D montado pelas medidas da fita, para comparar com o início.'], alt: 'Tela Corpo com a figura em 3D e as medidas' },
       { id: 'rotina', name: 'Rotina', title: 'O dia mudou. A agenda também.', points: ['Trabalho e compromissos ficam fixos. O resto se encaixa em volta.', 'O sono é protegido. Se não couber, o app avisa em vez de empilhar.', 'O despertador toca no silencioso e pede uma frase digitada para desligar de vez.'], alt: 'Tela Agenda com o dia inteiro em lista' },
       { id: 'ingles', name: 'Inglês', title: 'Dez minutos ainda contam.', points: ['Teste de nível e um plano por dia, no tempo que o dia tem.', 'Pronúncia palavra por palavra: o app escuta e só avança quando entende.', 'Conversa por voz: entrevista, reunião, aluguel, banco, imigração.', 'Cada erro vem com o porquê e volta dias depois, em outra frase.'], alt: 'Tela Inglês com o plano de hoje dividido em minutos' },
       { id: 'financas', name: 'Finanças', title: 'Cabe no mês? Pergunte antes.', points: ['Salário contra contas fixas, cartões e parcelas, com a sobra do mês.', 'Três respostas: cabe, aperta ou não cabe, e a partir de quando caberia.', 'A conta é feita pelo app. Não há ligação com bancos.'], alt: 'Simulação de compra de um celular em 10 vezes, com a sobra de cada mês' },
@@ -109,7 +109,7 @@ const pt = {
   outside: {
     title: 'Também sem abrir o app.',
     items: [
-      { t: 'Barra do topo', d: 'Descanso entre séries, hora de sair de casa e sessão de inglês na Dynamic Island e na tela bloqueada, com botões.', alt: 'Dynamic Island expandida com a contagem do descanso' },
+      { t: 'Barra do topo', d: 'Descanso entre séries, os 5 minutos antes de cada horário da rotina, hora de sair de casa e sessão de inglês na Dynamic Island e na tela bloqueada, com botões.', alt: 'Dynamic Island expandida com a contagem do descanso' },
       { t: 'Widgets', d: 'Hoje e Palavra do dia, na tela inicial e na bloqueada. Feito e Adiar funcionam dali mesmo.', alt: 'Widget Hoje com o almoço das 12:00 e os botões Feito e Adiar' },
     ],
   },
@@ -217,7 +217,7 @@ const en: typeof pt = {
     title: 'Six areas and one panel.',
     list: [
       { id: 'hoje', name: 'Today', title: 'How the day is going and what comes next.', points: ['The state of the day in one sentence, with the reason.', 'One square per task, in the color of its area.', 'Done, Postpone or Skip. When you skip, the app asks why and offers a smaller version.'], alt: 'Today screen: on track, 3 of 10 tasks done' },
-      { id: 'corpo', name: 'Body', title: 'Worked out? Today’s target already changed.', points: ['Meals by voice, photo or search in a list of 409 foods, with calories and macros.', 'Finish a set and the rest timer starts by itself. At the end, it only vibrates.', 'A 3D body built from tape measurements, to compare with day one.'], alt: 'Body screen with the 3D figure and measurements' },
+      { id: 'corpo', name: 'Body', title: 'Worked out? Today’s target already changed.', points: ['Meals by voice, photo or search in a list of 409 foods, with calories and macros.', 'Create your own recipes and see calories and macros per serving.', 'Finish a set and the rest timer starts by itself. At the end, it only vibrates.', 'A 3D body built from tape measurements, to compare with day one.'], alt: 'Body screen with the 3D figure and measurements' },
       { id: 'rotina', name: 'Routine', title: 'The day changed. So did the schedule.', points: ['Work and appointments stay fixed. The rest fits around them.', 'Sleep is protected. If something does not fit, the app says so instead of piling up.', 'The alarm rings in silent mode and asks for a typed sentence to turn off for good.'], alt: 'Schedule screen with the whole day as a list' },
       { id: 'ingles', name: 'English', title: 'Ten minutes still count.', points: ['A placement test and one plan per day, in the time the day has.', 'Pronunciation word by word: the app listens and only moves on when it understands you.', 'Voice conversations: interview, meeting, rent, bank, immigration.', 'Every mistake comes with the reason and returns days later, in another sentence.'], alt: 'English screen with today’s plan split into minutes' },
       { id: 'financas', name: 'Money', title: 'Does it fit? Ask before you buy.', points: ['Salary against bills, cards and installments, with what is left each month.', 'Three answers: it fits, it’s tight or it doesn’t fit, and when it would.', 'The app does the math. There is no connection to banks.'], alt: 'Simulation of a phone bought in 10 installments, with what is left each month' },
@@ -229,7 +229,7 @@ const en: typeof pt = {
   outside: {
     title: 'Without opening the app, too.',
     items: [
-      { t: 'Top bar', d: 'Rest between sets, time to leave home and English sessions in the Dynamic Island and on the Lock Screen, with buttons.', alt: 'Expanded Dynamic Island with the rest countdown' },
+      { t: 'Top bar', d: 'Rest between sets, the 5 minutes before each routine item, time to leave home and English sessions in the Dynamic Island and on the Lock Screen, with buttons.', alt: 'Expanded Dynamic Island with the rest countdown' },
       { t: 'Widgets', d: 'Today and Word of the day, on the Home and Lock Screens. Done and Postpone work right there.', alt: 'Today widget with lunch at 12:00 and its two buttons' },
     ],
   },
