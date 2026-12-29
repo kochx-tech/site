@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Footer } from '../components/Footer'
 import { Reveal } from '../components/Reveal'
 import { prefersReducedMotion } from '../hooks'
@@ -8,6 +8,9 @@ import { KovyLogo } from './Logo'
 import { DISTRICTS, FROM, ROUTE, STREETS, TO } from './map'
 import pedidos from './img/pedidos.webp'
 import entregador from './img/entregador.webp'
+import filme from './img/filme.mp4'
+import filmeCapa from './img/filme-capa.jpg'
+import filmeEn from './img/filme-en.vtt?no-inline'
 
 const MAIL = 'contato@kochx.com.br'
 const mailto = (subject: string, body = '') => `mailto:${MAIL}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ''}`
@@ -31,6 +34,20 @@ function CityMap({ label, from, to }: { label: string; from: string; to: string 
         </g>
       )}
     </svg>
+  )
+}
+
+/** Vídeo de apresentação. Só baixa quando a pessoa aperta o play (preload="none"). */
+function Film({ play, label, subtitles }: { play: string; label: string; subtitles: boolean }) {
+  const video = useRef<HTMLVideoElement>(null)
+  const [started, setStarted] = useState(false)
+  return (
+    <div className="kv-film">
+      <video ref={video} src={filme} poster={filmeCapa} width={720} height={1280} preload="none" controls playsInline aria-label={label} onPlay={() => setStarted(true)}>
+        {subtitles && <track kind="subtitles" src={filmeEn} srcLang="en" label="English" default />}
+      </video>
+      {!started && <button aria-label={play} onClick={() => { void video.current?.play(); video.current?.focus() }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg></button>}
+    </div>
   )
 }
 
@@ -85,6 +102,18 @@ export function KovyPage() {
               <CityMap label={t.hero.map} from={t.hero.from} to={t.hero.to} />
               <figcaption><b>{t.hero.card}</b>{t.hero.cardSub}</figcaption>
             </figure>
+          </div>
+        </section>
+
+        <section className="kv-sec kv-soft" id="video">
+          <div className="container kv-two">
+            <Reveal>
+              <h2>{t.film.title}</h2>
+              <p className="kv-lead">{t.film.p}</p>
+              <ul className="kv-ticks">{t.film.list.map((x) => <li key={x}>{x}</li>)}</ul>
+              <p className="kv-film-note">{t.film.note}</p>
+            </Reveal>
+            <Film play={t.film.play} label={t.film.label} subtitles={lang === 'en'} />
           </div>
         </section>
 

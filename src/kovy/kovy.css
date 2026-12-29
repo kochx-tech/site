@@ -48,6 +48,14 @@
 .kv-hero figcaption { margin-top: 12px; background: #2a1f5c; color: #c9c2e6; font-size: 14px; line-height: 1.4; padding: 14px 18px; border-radius: 18px; }
 .kv-hero figcaption b { display: block; color: #fff; font-size: 16px; }
 
+.kv-film { position: relative; justify-self: center; width: min(100%, 380px); border-radius: 32px; overflow: hidden; background: var(--v); box-shadow: 0 28px 70px #160b3d40; }
+.kv-film video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; }
+.kv-film button { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; cursor: pointer; }
+.kv-film svg { width: 88px; padding: 20px; border-radius: 50%; background: var(--m); fill: var(--n); box-shadow: 0 10px 30px #160b3d66; transition: transform 0.2s; }
+.kv-film button:hover svg { transform: scale(1.07); }
+.kv-film button:focus-visible { outline: 4px solid var(--n); outline-offset: -8px; border-radius: 32px; }
+.kv-film-note { font-size: 14px; line-height: 1.5; color: var(--sl); margin-top: 28px; max-width: 48ch; }
+
 .kv-pains { margin-top: 48px; }
 .kv-pains-h, .kv-pain { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .kv-pains-h { font-weight: 600; color: var(--sl); padding: 0 24px 12px; }

@@ -32,6 +32,14 @@ const pt = {
     card: 'Pedido a caminho',
     cardSub: 'Rota simulada pelas ruas da cidade',
   },
+  film: {
+    title: 'O Kovy em 2 minutos',
+    p: 'O próprio pedido conta a história: o que dá errado na loja, na rua e em casa, e como o Kovy junta tudo.',
+    list: ['Várias lojas num pedido só', 'Reforma tributária sem se afogar em papel', 'O cliente vê o pedido chegando, ao vivo, no mapa'],
+    play: 'Assistir ao vídeo, 2 minutos, com som',
+    label: 'Vídeo animado de apresentação do Kovy',
+    note: 'As telas são do protótipo; notas fiscais e WhatsApp são simulados.',
+  },
   pains: {
     title: 'Onde o delivery pesa para quem vende',
     before: 'Hoje',
@@ -175,6 +183,14 @@ const en: typeof pt = {
     to: 'Customer',
     card: 'Order on its way',
     cardSub: 'Simulated route on the city’s streets',
+  },
+  film: {
+    title: 'Kovy in 2 minutes',
+    p: 'The order itself tells the story: what goes wrong at the store, on the street and at home, and how Kovy brings it all together.',
+    list: ['Several stores in a single order', 'Tax reform without drowning in paperwork', 'The customer watches the order arrive, live on the map'],
+    play: 'Watch the video, 2 minutes, with sound',
+    label: 'Animated video introducing Kovy, in Portuguese with English subtitles',
+    note: 'In Portuguese, with English subtitles. The screens are from the prototype; invoices and WhatsApp are simulated.',
   },
   pains: {
     title: 'Where delivery weighs on those who sell',
