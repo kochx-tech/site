@@ -61,6 +61,7 @@ export function KovyPage() {
   const { lang, home, setLang } = useLang()
   const t = kovy[lang]
   const [on, setOn] = useState<string[]>(['orders', 'stock', 'pause'])
+  const [qty, setQty] = useState(0)
   const [out, setOut] = useState<number[]>([2])
   const mods = t.plan.modules
   const nameOf = (id?: string) => mods.find((m) => m.id === id)?.name
@@ -74,6 +75,8 @@ export function KovyPage() {
     })
   const chosen = mods.filter((m) => on.includes(m.id))
   const planMail = mailto(t.plan.subject, `${t.plan.body}\n\n${chosen.map((m) => `- ${m.name}`).join('\n')}\n\n${t.plan.bodyEnd}`)
+  const brl = (v: number) => `R$\u00a0${v.toFixed(2).replace('.', lang === 'pt' ? ',' : '.')}`
+  const bestEach = Math.min(...t.supply.offers.map((o) => o.each[qty]))
   const shots = [pedidos, entregador]
 
   return (
@@ -198,6 +201,35 @@ export function KovyPage() {
                   <div key={p.s}><b>{p.s}</b><ul>{p.i.map((x) => <li key={x}>{x}</li>)}</ul><small>{t.multi.own}</small></div>
                 ))}
               </div>
+            </Reveal>
+          </div>
+        </section>
+
+        <section className="kv-sec kv-soft" id="entre-lojas">
+          <div className="container kv-two">
+            <Reveal>
+              <h2>{t.supply.title}</h2>
+              <p className="kv-lead">{t.supply.p}</p>
+              <ul className="kv-ticks">{t.supply.points.map((p) => <li key={p}>{p}</li>)}</ul>
+            </Reveal>
+            <Reveal className="kv-supply" delay={0.1}>
+              <h3>{t.supply.item}</h3>
+              <div className="kv-qty" role="group" aria-label={t.supply.pick}>
+                {t.supply.qty.map((q, i) => <button key={q} aria-pressed={qty === i} onClick={() => setQty(i)}>{q}</button>)}
+              </div>
+              <div className="kv-offers" aria-live="polite">
+                {t.supply.offers.map((o) => {
+                  const best = o.each[qty] === bestEach
+                  return (
+                    <div key={o.s} className={best ? 'best' : ''}>
+                      <p><b>{o.s}</b>{best && <em>{t.supply.best}</em>}</p>
+                      <p><strong>{brl(o.each[qty])}</strong> {t.supply.each}</p>
+                      <small>{t.supply.total}: {brl(o.each[qty] * t.supply.units[qty])}</small>
+                    </div>
+                  )
+                })}
+              </div>
+              <small className="kv-supply-note">{t.supply.note}</small>
             </Reveal>
           </div>
         </section>
